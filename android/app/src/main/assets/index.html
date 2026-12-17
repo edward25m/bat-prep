@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAT Prep</title>
+<meta name="claude:search" content="A personal practice app for the Business Admissions Test (BAT). It holds full timed sample papers, guide drills and fresh questions, marks answers with explanations, grades written case-study answers and tracks progress and mistakes. Similar to a GMAT-style test prep or exam trainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#5a6170,#9aa3b2);--line:light-dark(#dfe3ea,#283040);--pane:light-dark(#f4f6fa,#161b23);--blue:light-dark(#0b4f8a,#6fa8e6);--blue2:light-dark(#e6eef8,#14263b);--red:light-dark(#c1121f,#ff6b6b);--red2:light-dark(#fbe9ea,#3a1a1d);--ok:light-dark(#0b4f8a,#6fa8e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0 0 .4em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.btn{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1217)}
+.btn.s{min-height:36px;padding:6px 12px;font-size:14px}
+.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+pre,.pre{white-space:pre-wrap;font:inherit;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+header h1{font-size:26px;margin:0;color:#fff}
+header .cd{margin-left:auto;font-size:14px;opacity:.92}
+nav{display:flex;gap:4px;flex-wrap:wrap;width:100%}
+nav button{background:transparent;border:0;color:#fff;opacity:.78;padding:8px 12px;border-radius:6px;min-height:40px}
+nav button.on{opacity:1;background:rgba(255,255,255,.16);font-weight:600}
+</style>
+<header><div class="wrap"><h1>BAT Prep</h1><span class="cd" id="cd"></span>
+<nav id="nav"><button data-go="home" class="on">Practice</button><button data-go="progress">Progress</button><button data-go="methods">Methods</button><button data-go="plan">6-day plan</button></nav></div></header>
+
+<style>
+main{padding:24px 0 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-bottom:28px}
+.hero .big{background:var(--blue2);border-radius:14px;padding:22px}
+.hero h2{font-size:clamp(28px,4vw,42px)}
+.secs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.sec{background:var(--bg);border-radius:10px;padding:10px;border:1px solid var(--line)}
+.sec b{display:block;font-family:Literata,serif;font-size:20px;color:var(--blue)}
+.sec span{font-size:13px;color:var(--mute)}
+.today{border:1px solid var(--line);border-radius:14px;padding:22px}
+.papers{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.paper{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.paper h3{font-size:21px;margin:0}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--blue2);color:var(--blue);font-weight:600}
+.tag.c{background:var(--red2);color:var(--red)}
+.srow{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
+.srow .nm{font-size:15px}
+.srow .sc{font-size:13px;color:var(--mute);margin-left:auto}
+.gen{margin-top:28px;border-radius:14px;padding:22px;background:var(--pane)}
+.gen .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.gen label{display:flex;flex-direction:column;font-size:14px;gap:4px}
+.gen select,.gen input{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 10px;font-size:16px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.secs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.secs{display:none}.hero h2{font-size:26px}}
+</style>
+
+<style>
+.runbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.runbar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.clock{font-family:Literata,serif;font-size:24px;font-weight:700;color:var(--blue);min-width:80px}
+.clock.low{color:var(--red)}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots button{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:13px;padding:0}
+.dots button.a{background:var(--blue2);border-color:var(--blue)}
+.dots button.cur{outline:2px solid var(--blue)}
+.dots button.f{box-shadow:inset 0 -3px 0 var(--red)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.qgrid.solo{grid-template-columns:minmax(0,760px)}
+.stim{background:var(--pane);border-radius:12px;padding:18px;max-height:calc(100vh - 140px);overflow:auto;position:sticky;top:76px;align-self:start}
+.stim h3{font-size:18px}
+.stim .body{white-space:pre-wrap;font-size:15.5px;line-height:1.65}
+.note{font-size:14px;background:var(--red2);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.qtext{white-space:pre-wrap;font-size:17px;margin-bottom:14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);min-height:48px}
+.opt .l{font-weight:700;color:var(--blue);flex:none;width:18px}
+.opt.sel{border-color:var(--blue);background:var(--blue2)}
+.opt.right{border-color:var(--blue);background:var(--blue2)}
+.opt.wrong{border-color:var(--red);background:var(--red2)}
+.qnav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+table.t{border-collapse:collapse;font-size:14px;width:100%;background:var(--bg)}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+table.t th{background:var(--blue);color:#fff;font-weight:600}
+.ttl{font-weight:600;margin:12px 0 6px;font-size:15px}
+svg text{font-family:Inter,sans-serif}
+@media(max-width:820px){.qgrid{grid-template-columns:minmax(0,1fr)}.stim{position:static;max-height:none}}
+</style>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start}
+.score{background:var(--blue);color:#fff;border-radius:14px;padding:22px}
+.score b{font-family:Literata,serif;font-size:64px;line-height:1;display:block}
+.rv{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.rv.bad{border-left:5px solid var(--red)}
+.rv.good{border-left:5px solid var(--blue)}
+.ex{background:var(--pane);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px}
+.ai{background:var(--blue2);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-wrap}
+.ask{display:flex;gap:8px;margin-top:8px}
+.ask input{flex:1;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);font-size:16px}
+details.st{margin-top:8px}
+details.st summary{cursor:pointer;color:var(--blue);font-size:14px}
+@media(max-width:820px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.case textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font-size:16px;line-height:1.5}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.pick input{width:22px;height:22px;flex:none;margin-top:2px}
+.bars .r{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 56px;gap:10px;align-items:center;margin:8px 0}
+.bars .tr{background:var(--pane);border-radius:6px;height:22px;overflow:hidden}
+.bars .fl{height:100%;background:var(--blue)}
+.list{border-top:1px solid var(--line)}
+.list .it{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.meth{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.meth section{border:1px solid var(--line);border-radius:12px;padding:18px}
+.meth h3{font-size:20px;color:var(--blue)}
+.meth ol,.meth ul{padding-left:20px;margin:0}
+.meth li{margin:4px 0}
+.day{display:flex;gap:14px;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;align-items:flex-start}
+.day input{width:26px;height:26px;flex:none;margin-top:4px}
+.day.done{opacity:.6}
+.day h3{font-size:19px;margin-bottom:4px}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:20;display:none}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<main><div class="wrap" id="app"><p class="mute">Loading your papers…</p></div></main>
+<div class="toast" id="toast"></div>
+
+<script src="papers1.js"></script>
+<script src="papers2.js"></script>
+<script src="papers3.js"></script>
+<script>
+{
+const P = window.PAPERS || [];
+const TN = {CA:"Communication Analysis", CT:"Critical Thinking", DI:"Data Interpretation", DA:"Data Analysis", CASE:"Case Study"};
+const IC = ["Statement 1 ALONE is enough, but statement 2 alone is not.","Statement 2 ALONE is enough, but statement 1 alone is not.","NEITHER alone is enough, but BOTH TOGETHER are enough.","EACH statement ALONE is enough.","Statements 1 and 2 TOGETHER are NOT enough."];
+const L = ["A","B","C","D","E"];
+const EXAM = new Date(2026,11,23);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const opts = q => q.ic ? IC : q.o;
+
+let S = {view:"home", run:null, res:null, cs:null, attempts:[], gens:[], plan:{}, untimed:false};
+let sample = null, db = null, uid = null, tick = null;
+const APK = !!window.Android, WEB = "https://claude.ai/artifact/9wtX9TdHwbkZ9tF3YFBYHy";
+const NOCL = "This part needs Claude. Open the online BAT Prep (signed in to Claude) to use it: ";
+function noClaude(el){ el.hidden=false; if(APK){ el.textContent=NOCL; const a=document.createElement("a"); a.href=WEB; a.textContent="open BAT Prep in Claude"; el.appendChild(a) } else el.textContent="Claude isn't available in this view. Open the app from claude.ai to use this." }
+
+/* ---------- storage ---------- */
+const LS = {get(k,d){try{const v=localStorage.getItem("bat_"+k);return v?JSON.parse(v):d}catch(e){return d}}, set(k,v){try{localStorage.setItem("bat_"+k,JSON.stringify(v))}catch(e){}}};
+S.attempts = LS.get("attempts",[]); S.gens = LS.get("gens",[]); S.plan = LS.get("plan",{});
+function col(){ return db && uid ? db.collection("data/users/"+uid) : null }
+async function saveDoc(id, obj){ const c = col(); if(!c) return; try{ await db.doc("data/users/"+uid+"/"+id).set(obj) }catch(e){} }
+async function loadRemote(){
+  const c = col(); if(!c) return;
+  try{
+    const snap = await c.get();
+    if(snap.metadata && snap.metadata.fromCache && !snap.docs.length) return;
+    const at = [], gs = []; let plan = null;
+    snap.docs.forEach(d => { const v = d.data(); if(d.id.startsWith("att_")) at.push(v); else if(d.id.startsWith("gen_")) gs.push(v); else if(d.id==="plan") plan = v.ticks; });
+    const ids = new Set(S.attempts.map(a=>a.t));
+    at.forEach(a => { if(!ids.has(a.t)) S.attempts.push(a) });
+    S.attempts.sort((a,b)=>a.t-b.t);
+    const gids = new Set(S.gens.map(g=>g.id)); gs.forEach(g => { if(!gids.has(g.id)) S.gens.push(g) });
+    if(plan) S.plan = Object.assign({}, plan, S.plan);
+    LS.set("attempts",S.attempts); LS.set("gens",S.gens); LS.set("plan",S.plan);
+    if(S.view==="home"||S.view==="progress"||S.view==="plan") render();
+  }catch(e){}
+}
+
+/* ---------- helpers ---------- */
+function allPapers(){ return P.concat(S.gens.map(g=>g.paper)) }
+function paper(id){ return allPapers().find(p=>p.id===id) }
+function flat(p, si){
+  const s = p.sections[si], out = [];
+  s.groups.forEach((g,gi)=>g.qs.forEach((q,qi)=>out.push({q, g, id:p.id+"|"+si+"|"+gi+"|"+qi})));
+  return out;
+}
+function best(pid, key){ const a = S.attempts.filter(x=>x.pid===pid && x.key===key); if(!a.length) return null; return a.reduce((m,x)=>x.score/x.total>m.score/m.total?x:m) }
+function toast(m){ const t=$("toast"); t.textContent=m; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",2600) }
+function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0") }
+function daysLeft(){ const n=new Date(); const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()); return Math.round((EXAM-t)/864e5) }
+function setCd(){ const d=daysLeft(); $("cd").textContent = d>1? d+" days to the BAT (23 Dec)" : d===1? "BAT is tomorrow — rest well" : d===0? "BAT day. You've got this." : "BAT done" }
+
+/* ---------- charts ---------- */
+const CC = ["#0b4f8a","#4f8fd1","#9cc0e6","#2b3a55","#7a8aa3"];
+function chart(c){
+  const W=640,H=300,pl=44,pr=12,pt=36,pb=40,iw=W-pl-pr,ih=H-pt-pb;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(c.title)}"><text x="${W/2}" y="20" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">${esc(c.title)}</text>`;
+  if(c.type==="pie"){
+    const tot=c.slices.reduce((a,b)=>a+b.val,0); let a0=-Math.PI/2; const cx=170,cy=165,r=110;
+    c.slices.forEach((sl,i)=>{ const a1=a0+sl.val/tot*2*Math.PI, lg=a1-a0>Math.PI?1:0;
+      s+=`<path d="M${cx},${cy} L${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r} 0 ${lg} 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)} Z" fill="${CC[i%5]}" stroke="var(--bg)" stroke-width="2"/>`;
+      const am=(a0+a1)/2; s+=`<text x="${cx+r*.62*Math.cos(am)}" y="${cy+r*.62*Math.sin(am)+5}" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">${sl.val}</text>`;
+      s+=`<rect x="330" y="${80+i*30}" width="16" height="16" fill="${CC[i%5]}"/><text x="354" y="${93+i*30}" font-size="15" fill="currentColor">${esc(sl.name)} — ${sl.val}%</text>`; a0=a1; });
+    return s+"</svg>";
+  }
+  let vals = c.type==="line"? c.vals : c.type==="stack"? c.cats.map((_,i)=>c.series.reduce((a,se)=>a+se.vals[i],0)) : c.series.flatMap(se=>se.vals);
+  const mn = c.ymin ?? 0, mx0 = Math.max(...vals), step = niceStep((mx0-mn)/5), mx = Math.ceil(mx0/step)*step + (c.type==="line"?step:0);
+  const y = v => pt+ih-(v-mn)/(mx-mn)*ih;
+  for(let v=mn; v<=mx+1e-9; v+=step){ s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${+v.toFixed(2)}</text>` }
+  const n=c.cats.length, bw=iw/n;
+  c.cats.forEach((cat,i)=> s+=`<text x="${pl+bw*i+bw/2}" y="${H-pb+18}" text-anchor="middle" font-size="12" fill="currentColor">${esc(cat)}</text>`);
+  if(c.type==="line"){
+    const pts=c.vals.map((v,i)=>[pl+bw*i+bw/2,y(v)]);
+    s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${CC[0]}" stroke-width="3"/>`;
+    pts.forEach((p,i)=> s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${CC[0]}"/><text x="${p[0]}" y="${p[1]-10}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${c.vals[i]}</text>`);
+  } else if(c.type==="stack"){
+    c.cats.forEach((_,i)=>{ let base=0; const x=pl+bw*i+bw*.25, w=bw*.5;
+      c.series.forEach((se,k)=>{ const v=se.vals[i]; s+=`<rect x="${x}" y="${y(base+v)}" width="${w}" height="${y(base)-y(base+v)}" fill="${CC[k]}"/>`; if(v>=5) s+=`<text x="${x+w/2}" y="${(y(base)+y(base+v))/2+4}" text-anchor="middle" font-size="12" fill="${k===2?"#10131a":"#fff"}" font-weight="600">${v}</text>`; base+=v; }); });
+  } else {
+    const m=c.series.length, gw=bw*.78, w=gw/m;
+    c.series.forEach((se,k)=> se.vals.forEach((v,i)=>{ const x=pl+bw*i+(bw-gw)/2+w*k; s+=`<rect x="${x+1}" y="${y(v)}" width="${w-2}" height="${y(mn)-y(v)}" fill="${CC[k]}"/><text x="${x+w/2}" y="${y(v)-4}" text-anchor="middle" font-size="${m>2?10:11}" fill="currentColor">${v}</text>` }));
+  }
+  if(c.series && c.series.length>1){ let lx=pl; c.series.forEach((se,k)=>{ s+=`<rect x="${lx}" y="${H-14}" width="12" height="12" fill="${CC[k]}"/><text x="${lx+16}" y="${H-4}" font-size="12" fill="currentColor">${esc(se.name)}</text>`; lx+=se.name.length*7+40 }) }
+  return s+"</svg>";
+}
+function niceStep(r){ const p=Math.pow(10,Math.floor(Math.log10(r||1))), f=r/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p }
+function stimHTML(st){
+  if(!st) return "";
+  let h = st.title? `<h3>${esc(st.title)}</h3>`:"";
+  if(st.note) h+=`<div class="note">${esc(st.note)}</div>`;
+  if(st.kind==="text") h+=`<div class="body">${esc(st.body)}</div>`;
+  if(st.kind==="table") h+=`<div class="scroll"><table class="t"><tr>${st.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${st.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  if(st.kind==="chart") h+=chart(st.chart);
+  return h;
+}
+
+/* ---------- views ---------- */
+function render(){
+  clearInterval(tick); tick=null;
+  try{ if(APK) window.Android.keepScreenOn(S.view==="run"||(S.view==="case"&&S.cs&&S.cs.started&&!S.cs.done)) }catch(e){}
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===S.view || (S.view!=="progress"&&S.view!=="methods"&&S.view!=="plan"&&b.dataset.go==="home")));
+  const v=S.view, a=$("app");
+  if(v==="home") a.innerHTML=home();
+  else if(v==="run"){ a.innerHTML=runV(); startTick() }
+  else if(v==="res") a.innerHTML=resV();
+  else if(v==="case"){ a.innerHTML=caseV(); if(S.cs.started && !S.cs.done) startTick() }
+  else if(v==="progress") a.innerHTML=progV();
+  else if(v==="methods") a.innerHTML=methV();
+  else if(v==="plan") a.innerHTML=planV();
+  window.scrollTo(0,0);
+}
+
+function home(){
+  const at=S.attempts, tot=at.reduce((x,y)=>x+y.total,0), ok=at.reduce((x,y)=>x+y.score,0);
+  const nextDay = PLAN.find(d=>!S.plan[d.k]) || PLAN[PLAN.length-1];
+  let h=`<div class="hero"><div class="big"><h2>Practise like the real thing</h2>
+  <p>Each section is 15 questions in 30 minutes, about 2 minutes per question. A calculator is allowed. Pick a section below, beat the clock, then read why each answer is right.</p>
+  <div class="secs">${["CA","CT","DI","DA"].map(t=>`<div class="sec"><b>15 Qs</b><span>${TN[t]}</span></div>`).join("")}<div class="sec"><b>3 Qs</b><span>Case study, written</span></div></div></div>
+  <div class="today"><span class="tag">Today's plan</span><h3 style="margin-top:8px">${esc(nextDay.d)}: ${esc(nextDay.t)}</h3><p class="mute" style="font-size:15px">${esc(nextDay.w)}</p>
+  <p style="font-size:15px">${at.length? `So far: <b>${ok}/${tot}</b> correct (${Math.round(ok/tot*100)}%) across ${at.length} section${at.length>1?"s":""}.` : "No sections done yet. Start with Official Sample Test 1, Communication Analysis."}</p>
+  <button class="btn s" data-go="plan">See the full plan</button></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:12px"><h2 style="font-size:28px;margin:0">Papers</h2>
+  <label style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="untimed" ${S.untimed?"checked":""} style="width:20px;height:20px"> Practise without the timer</label></div>
+  <div class="papers">${allPapers().map(paperCard).join("")}</div>
+  <div class="gen" id="gen"><h2 style="font-size:24px">Fresh questions from Claude</h2>
+  <p class="mute" style="margin-top:0">Claude writes a new set in the BAT style, focused on what you choose. New sets are saved here as papers you can retake.</p>
+  <div class="row"><label>Section<select id="gType">${["CA","CT","DI","DA"].map(t=>`<option value="${t}">${TN[t]}</option>`).join("")}</select></label>
+  <label>Focus (optional)<input id="gFocus" placeholder="e.g. 'is the information enough?' questions"></label>
+  <label>Questions<select id="gN"><option>5</option><option selected>10</option><option>15</option></select></label>
+  <button class="btn p" data-act="gen">Write new set</button></div><p id="gMsg" class="mute" style="margin-bottom:0"></p></div>`;
+  return h;
+}
+function paperCard(p){
+  const tag = p.gen? `<span class="tag c">Written by Claude</span>` : p.claude? `<span class="tag c">Written by Claude</span>` : `<span class="tag">From your PDF</span>`;
+  let rows = p.sections.map((s,i)=>{ const b=best(p.id, String(i)); return `<div class="srow"><span class="nm">${TN[s.type]}<br><span class="mute" style="font-size:13px">${flat(p,i).length} Qs · ${s.minutes||30} min</span></span><span class="sc">${b?`Best ${b.score}/${b.total}`:""}</span><button class="btn s ${b?"":"p"}" data-act="start" data-p="${p.id}" data-s="${i}">${b?"Retake":"Start"}</button></div>` }).join("");
+  if(p.caseStudy){ const b=S.attempts.find(x=>x.pid===p.id&&x.key==="case"); rows+=`<div class="srow"><span class="nm">Case study<br><span class="mute" style="font-size:13px">${esc(p.caseStudy.title)} · 30 min</span></span><span class="sc">${b?"Done":""}</span><button class="btn s" data-act="case" data-p="${p.id}">Open</button></div>` }
+  const mock = p.sections.length===4 ? `<button class="btn s" data-act="mock" data-p="${p.id}" style="align-self:flex-start">Full mock: all sections back to back</button>`:"";
+  const del = p.gen? `<button class="btn s" data-act="delgen" data-p="${p.id}" style="align-self:flex-start">Remove this set</button>`:"";
+  return `<div class="paper">${tag}<h3>${esc(p.name)}</h3><span class="mute" style="font-size:14px">${esc(p.src)}</span>${rows}${mock}${del}</div>`;
+}
+
+/* ---- run ---- */
+function startRun(pid, si, queue){
+  const p=paper(pid), qs=flat(p,si), mins=p.sections[si].minutes||30;
+  S.run={pid, si, qs:qs.map(x=>x.id), ans:{}, flag:{}, cur:0, start:Date.now(), limit:S.untimed?0:mins*60, queue:queue||[]};
+  S.view="run"; render(); save();
+}
+function startMistakes(){
+  const wrong = mistakes();
+  if(!wrong.length){ toast("No mistakes saved yet."); return }
+  S.run={pid:"_mist", si:0, qs:wrong.slice(-15).map(m=>m.id), ans:{}, flag:{}, cur:0, start:Date.now(), limit:0, queue:[]};
+  S.view="run"; render();
+}
+function getQ(id){
+  const [pid,si,gi,qi]=id.split("|"); const p=paper(pid); if(!p) return null;
+  const g=p.sections[+si].groups[+gi]; return {q:g.qs[+qi], g, p, type:p.sections[+si].type, id};
+}
+function runV(){
+  const r=S.run, x=getQ(r.qs[r.cur]); if(!x){ S.view="home"; return home() }
+  const pTitle = r.pid==="_mist"? "Redo my mistakes" : `${paper(r.pid).name} · ${TN[x.type]}`;
+  const stim = x.g.stim || x.g.stim2 ? `<div class="stim">${stimHTML(x.g.stim)}${x.g.stim2? `<div class="ttl"></div>`+stimHTML(x.g.stim2):""}</div>` : "";
+  const o = opts(x.q);
+  return `<div class="runbar" style="margin:-24px -16px 0;padding:0"><div class="wrap"><span class="clock" id="clock">${r.limit?fmt(r.limit):"Untimed"}</span>
+  <div class="dots">${r.qs.map((id,i)=>`<button data-act="jump" data-i="${i}" class="${r.ans[id]?"a":""} ${i===r.cur?"cur":""} ${r.flag[id]?"f":""}" aria-label="Question ${i+1}">${i+1}</button>`).join("")}</div>
+  <button class="btn s p" data-act="submit" style="margin-left:auto">Finish section</button></div></div>
+  <p class="mute" style="margin:14px 0 0;font-size:14px">${esc(pTitle)} — question ${r.cur+1} of ${r.qs.length}</p>
+  <div class="qgrid ${stim?"":"solo"}">${stim}<div>
+  ${x.q.ic? `<p class="mute" style="font-size:14px;margin-top:0">"Is the information enough?" Decide if you <i>could</i> answer, don't actually solve it.</p>`:""}
+  <div class="qtext">${esc(x.q.q)}</div>
+  <div class="opts">${o.map((t,i)=>`<button class="opt ${r.ans[x.id]===L[i]?"sel":""}" data-act="pick" data-l="${L[i]}"><span class="l">${L[i]}</span><span>${esc(t)}</span></button>`).join("")}</div>
+  <div class="qnav"><button class="btn" data-act="prev" ${r.cur?"":"disabled"}>Back</button><button class="btn" data-act="flag">${r.flag[x.id]?"Unflag":"Flag to revisit"}</button><button class="btn p" data-act="next">${r.cur<r.qs.length-1?"Next":"Finish section"}</button></div>
+  </div></div>`;
+}
+function startTick(){
+  clearInterval(tick);
+  tick=setInterval(()=>{
+    const el=$("clock"); if(!el) return;
+    const o = S.view==="run"? S.run : S.cs; if(!o||!o.limit) return;
+    const left=o.limit-(Date.now()-o.start)/1000;
+    el.textContent=fmt(left); el.classList.toggle("low",left<300);
+    if(left<=0){ clearInterval(tick); if(S.view==="run"){ toast("Time's up — section submitted."); submit() } else { toast("Time's up. Pens down — get your feedback."); } }
+  },500);
+}
+function submit(){
+  const r=S.run; const res={pid:r.pid, si:r.si, qs:r.qs, ans:r.ans, secs:Math.round((Date.now()-r.start)/1000), queue:r.queue};
+  res.score=r.qs.filter(id=>getQ(id)&&r.ans[id]===getQ(id).q.a).length; res.total=r.qs.length;
+  if(r.pid!=="_mist"){
+    const rec={t:Date.now(), pid:r.pid, key:String(r.si), type:paper(r.pid).sections[r.si].type, score:res.score, total:res.total, secs:res.secs, wrong:r.qs.filter(id=>r.ans[id]!==getQ(id).q.a), ans:r.ans};
+    S.attempts.push(rec); LS.set("attempts",S.attempts); saveDoc("att_"+rec.t, rec);
+  } else {
+    const fixed = r.qs.filter(id=>r.ans[id]===getQ(id).q.a); const m=LS.get("fixed",[]); LS.set("fixed", m.concat(fixed));
+  }
+  S.res=res; S.run=null; S.view="res"; render(); save();
+}
+function resV(){
+  const r=S.res, pct=Math.round(r.score/r.total*100);
+  const title = r.pid==="_mist"? "Mistakes redo" : `${paper(r.pid).name} · ${TN[paper(r.pid).sections[r.si].type]}`;
+  const verdict = pct>=80? "Strong. Keep this pace." : pct>=60? "Solid base — the explanations below are where the next marks are." : "Good — this shows exactly what to work on. Read every explanation below.";
+  const nxt = r.queue && r.queue.length? `<button class="btn p" data-act="nextsec" style="width:100%;margin-top:12px;background:#fff;color:#0b4f8a">Next section →</button>`:"";
+  let h=`<h2 style="font-size:30px">${esc(title)}</h2><div class="res"><div><div class="score"><b>${r.score}/${r.total}</b>${pct}% · ${fmt(r.secs)} used<p style="margin-bottom:0">${verdict}</p>${nxt}</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${r.pid!=="_mist"?`<button class="btn" data-act="start" data-p="${r.pid}" data-s="${r.si}">Retake this section</button>`:""}<button class="btn" data-go="home">Back to papers</button></div></div><div>`;
+  r.qs.forEach((id,i)=>{ const x=getQ(id); if(!x) return; const mine=r.ans[id], ok=mine===x.q.a, o=opts(x.q);
+    h+=`<div class="rv ${ok?"good":"bad"}" id="rv${i}"><b>Q${i+1}.</b> ${ok?"Correct":mine?`You chose ${mine}, answer is ${x.q.a}`:`Not answered — answer is ${x.q.a}`}
+    ${x.g.stim||x.g.stim2?`<details class="st"><summary>Show passage / data</summary><div class="stim" style="position:static;max-height:none;margin-top:8px">${stimHTML(x.g.stim)}${stimHTML(x.g.stim2)}</div></details>`:""}
+    <div class="qtext" style="margin-top:8px;font-size:16px">${esc(x.q.q)}</div>
+    <div class="opts">${o.map((t,k)=>`<div class="opt ${L[k]===x.q.a?"right":L[k]===mine?"wrong":""}" style="min-height:0;padding:8px 12px"><span class="l">${L[k]}</span><span>${esc(t)}</span></div>`).join("")}</div>
+    <div class="ex"><b>Why:</b> ${esc(x.q.ex||"")}</div>
+    <div class="ai" id="ai${i}" hidden></div>
+    <div class="ask"><input id="ask${i}" placeholder="Still unclear? Ask Claude about this question"><button class="btn s p" data-act="explain" data-i="${i}">${ok?"Ask":"Explain my mistake"}</button></div></div>` });
+  return h+"</div></div>";
+}
+
+/* ---- Claude ---- */
+function qContext(x, mine){
+  const st=[x.g.stim,x.g.stim2].filter(Boolean).map(s=>s.kind==="text"? s.body : s.kind==="table"? s.title+"\n"+[s.head].concat(s.rows).map(r=>r.join(" | ")).join("\n") : "Chart: "+JSON.stringify(s.chart)).join("\n\n");
+  return `${st?"Stimulus:\n"+st+"\n\n":""}Question (${TN[x.type]}):\n${x.q.q}\n\nOptions:\n${opts(x.q).map((t,k)=>L[k]+") "+t).join("\n")}\n\nCorrect answer: ${x.q.a}\nOfficial explanation: ${x.q.ex||"-"}\nStudent chose: ${mine||"nothing"}`;
+}
+async function explain(i){
+  const r=S.res, id=r.qs[i], x=getQ(id), box=$("ai"+i), inp=$("ask"+i), ask=inp.value.trim();
+  if(!sample){ noClaude(box); return }
+  box.hidden=false; box.innerHTML='<span class="spin"></span> Thinking…';
+  const sys=`You are a patient tutor helping Edward prepare for the Business Admissions Test (BAT) in a few days. He has an Economics degree, works in sales, and finds long passages hard to read. Use plain text only (no markdown, no asterisks). Be short: at most 120 words, short sentences. Give the reasoning step by step, show any arithmetic, and end with one line starting "Method:" giving a reusable trick for this question type.`;
+  const msg = ask? `${sys}\n\n${qContext(x,r.ans[id])}\n\nEdward asks: ${ask}` : `${sys}\n\n${qContext(x,r.ans[id])}\n\n${r.ans[id]&&r.ans[id]!==x.q.a?`Explain why ${x.q.a} is right and exactly why ${r.ans[id]} is a trap.`:"Explain why the answer is right."}`;
+  try{
+    await sample(msg,{onText:({text})=>{ box.textContent=text }, modelTier:"default"});
+    inp.value="";
+  }catch(e){ box.textContent = e && e.code==="rate_limited"? "Claude is busy — try again in a minute." : e && e.code==="not_granted"? "Claude access wasn't allowed for this page." : "Couldn't reach Claude. Try again." }
+}
+async function generate(){
+  const type=$("gType").value, focus=$("gFocus").value.trim(), n=+$("gN").value, m=$("gMsg");
+  if(!sample){ noClaude(m); return }
+  m.innerHTML='<span class="spin"></span> Claude is writing and checking your questions (about a minute)…';
+  const spec = {
+    CA:`Write ${Math.ceil(n/5)} original passage(s) of 280-380 words each (business, economics, history, science or society; neutral academic tone, like GMAT reading). For each passage write 5 questions: main idea/primary purpose, detail ("according to the passage"), inference, author's purpose for mentioning something, EXCEPT question, analogy, attitude or structure.`,
+    CT:`Write ${n} critical-reasoning questions: mix of assumption, strengthen, weaken, explain the paradox, flaw, must-be-true, most-useful-to-know, complete-the-argument, parallel reasoning. Include one 2-question logic ordering game (put the full rules in each question's text) and ${Math.max(2,Math.round(n/5))} "information completeness" questions (set ic:true; text has the question then "(1) ..." and "(2) ..." on new lines; answer letter uses the standard A-E meaning: A=1 alone, B=2 alone, C=together, D=each alone, E=not enough).`,
+    DI:`Write data-interpretation sets: one or two tables (stim kind "table" with title, head, rows as arrays of strings) with 4-5 questions each on percentages, percentage change, ratios, averages, shares, projections; plus ${Math.max(2,Math.round(n/5))} "information completeness" maths questions (ic:true, as described: question then "(1) ..." and "(2) ..."; A=1 alone, B=2 alone, C=together, D=each alone, E=not enough). Total ${n} questions.`,
+    DA:`Write ${n} business maths word problems: percentages, discounts and mark-ups, profit, ratios, averages, simple and compound interest, work rates, speed-distance-time, mixtures, sets/overlaps, ages, remainders. Calculator allowed. Use mixed currencies including Malawi kwacha.`
+  }[type];
+  const prompt = `You write practice questions for the Business Admissions Test (BAT) by BT Methods, used for EBS Universität admission. ${spec}
+${focus?`Focus especially on: ${focus}.`:""}
+Each non-IC question has exactly 5 options; exactly one is correct; wrong options must be plausible traps. Vary which letter is correct. Difficulty: like GMAT medium-hard.
+IMPORTANT: Solve every question yourself before finalising and make sure the stated answer is correct and the numbers work out cleanly.
+Return JSON only: {"groups":[{"stim":null or {"kind":"text"|"table","title":"...","body":"..." (text only),"head":[...],"rows":[[...]] (table only)},"qs":[{"q":"question text","o":["...","...","...","...","..."] (omit when ic),"ic":true|false,"a":"A"-"E","ex":"short explanation, max 45 words, with the working"}]}]}`;
+  try{
+    const out = await sample.json(prompt,{modelTier:"complex"});
+    const groups = (out && out.groups || []).map(g=>({stim:g.stim&&g.stim.kind?g.stim:null, qs:(g.qs||[]).filter(q=>q&&q.q&&/^[A-E]$/.test(q.a)&&(q.ic||(Array.isArray(q.o)&&q.o.length===5))).map(q=>({q:String(q.q),o:q.ic?undefined:q.o.map(String),ic:!!q.ic,a:q.a,ex:String(q.ex||"")}))})).filter(g=>g.qs.length);
+    if(!groups.length) throw new Error("empty");
+    const id="g"+Date.now(), num=S.gens.length+1;
+    const p={id, gen:true, name:`Claude set ${num}: ${TN[type]}`, src:`${new Date().toLocaleDateString()}${focus?" · "+focus:""}`, sections:[{type, minutes:Math.max(6,Math.round(groups.reduce((a,g)=>a+g.qs.length,0)*2)), groups}]};
+    const rec={id, paper:p}; S.gens.push(rec); LS.set("gens",S.gens); saveDoc("gen_"+id, rec);
+    m.textContent=""; toast("New set ready — it's at the bottom of Papers."); render();
+  }catch(e){ m.textContent = e && e.code==="rate_limited"? "Claude is busy — try again in a minute." : "That didn't work. Try again (shorter sets are quicker)." }
+}
+
+/* ---- case ---- */
+function openCase(pid){
+  const prev = S.cs && S.cs.pid===pid ? S.cs : null;
+  S.cs = prev || {pid, pick:[], ans:{}, started:false, done:false, fb:""};
+  S.view="case"; render();
+}
+function caseV(){
+  const c=S.cs, p=paper(c.pid), cs=p.caseStudy;
+  const doc=`<div class="stim" style="max-height:calc(100vh - 140px)"><h3>${esc(cs.title)}</h3><div class="body">${esc(cs.body)}</div>${cs.tables.map(t=>`<div class="ttl">${esc(t.title)}</div><table class="t">${t.rows.map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:right">${esc(r[1])}</td></tr>`).join("")}</table>`).join("")}</div>`;
+  let right;
+  if(!c.started){
+    right=`<h2 style="font-size:26px">Case study</h2><p>In the real exam you get <b>3 questions in 30 minutes</b>. Read the case, pick 3 questions, then start the clock.</p>
+    ${cs.questions.map((q,i)=>`<label class="pick"><input type="checkbox" data-act="pickq" data-i="${i}" ${c.pick.includes(i)?"checked":""}><span>${esc(q)}</span></label>`).join("")}
+    <div class="qnav"><button class="btn p" data-act="casego">Start 30 minutes</button><button class="btn" data-act="caserand">Pick 3 for me</button><button class="btn" data-go="home">Back</button></div>
+    <p class="mute" style="font-size:14px">Tip: use the 4-part answer on the Methods page — Answer, 2–3 reasons with numbers, risk, recommendation.</p>`;
+  } else {
+    right=`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="clock" id="clock">${c.limit?fmt(c.limit-(Date.now()-c.start)/1000):"Untimed"}</span><button class="btn p s" data-act="casegrade" ${c.done&&c.fb?"disabled":""}>${c.done?"Feedback below":"Finish & get feedback"}</button></div>
+    ${c.pick.map(i=>`<h3 style="font-size:18px;margin-top:18px">${esc(cs.questions[i])}</h3><div class="case"><textarea id="ca${i}" data-i="${i}" placeholder="Your answer…">${esc(c.ans[i]||"")}</textarea></div>`).join("")}
+    <div class="ai" id="cfb" ${c.fb?"":"hidden"}>${esc(c.fb)}</div>
+    ${c.done?`<details class="st" style="margin-top:12px"><summary>Key facts an examiner looks for</summary><div class="ex">${esc(cs.keyPoints)}</div></details><div class="qnav"><button class="btn" data-act="casereset">Try other questions</button><button class="btn" data-go="home">Back to papers</button></div>`:""}`;
+  }
+  return `<div class="qgrid" style="margin-top:0">${doc}<div>${right}</div></div>`;
+}
+async function gradeCase(){
+  const c=S.cs, cs=paper(c.pid).caseStudy; c.done=true; c.fb=""; save();
+  const box=$("cfb"); box.hidden=false; box.innerHTML='<span class="spin"></span> Claude is marking your answers…';
+  document.querySelectorAll("[data-act=casegrade]").forEach(b=>b.disabled=true);
+  const rec={t:Date.now(), pid:c.pid, key:"case", type:"CASE", score:0, total:0, secs:Math.round((Date.now()-c.start)/1000)};
+  S.attempts.push(rec); LS.set("attempts",S.attempts); saveDoc("att_"+rec.t, rec);
+  if(!sample){ render(); const b2=$("cfb"); noClaude(b2); b2.appendChild(document.createTextNode(" Meanwhile, compare your answers with the key facts below.")); return }
+  const prompt=`You are an examiner for the Business Admissions Test case-study section (3 questions, 30 minutes, written answers, used for business-school admission). Mark Edward's answers. He has an Economics degree and works as a sales supervisor; he finds long text hard to read, so keep feedback short and in plain text (no markdown, no asterisks).
+
+CASE: ${cs.title}
+${cs.body}
+${cs.tables.map(t=>t.title+"\n"+t.rows.map(r=>r.join(": ")).join("\n")).join("\n\n")}
+
+Examiner notes (facts a strong answer would use): ${cs.keyPoints}
+
+${c.pick.map(i=>`QUESTION: ${cs.questions[i]}\nANSWER: ${(c.ans[i]||"").trim()||"(blank)"}`).join("\n\n")}
+
+For each question give: a score out of 10, 2 things done well, 2 specific improvements (name the numbers or facts from the case he should have used), and a 3-line model answer. Finish with one line: overall score out of 30 and the single most important habit to fix before the exam.`;
+  try{ await sample(prompt,{onText:({text})=>{ box.textContent=text; c.fb=text }, modelTier:"complex"}); save(); render() }
+  catch(e){ box.textContent="Couldn't reach Claude. Compare your answers with the key facts below, or try again later."; render() }
+}
+
+/* ---- progress ---- */
+function mistakes(){
+  const fixed=new Set(LS.get("fixed",[])), seen=new Map();
+  S.attempts.forEach(a=>(a.wrong||[]).forEach(id=>{ if(!fixed.has(id)&&getQ(id)) seen.set(id,{id, t:a.t}) }));
+  return [...seen.values()];
+}
+function progV(){
+  const at=S.attempts.filter(a=>a.type!=="CASE");
+  if(!S.attempts.length) return `<h2 style="font-size:30px">Progress</h2><div class="empty">Finish a section and your scores, weak spots and mistakes appear here.</div>`;
+  const by={}; at.forEach(a=>{ by[a.type]=by[a.type]||{s:0,t:0,n:0}; by[a.type].s+=a.score; by[a.type].t+=a.total; by[a.type].n++ });
+  const ms=mistakes(); const weakest=Object.entries(by).sort((a,b)=>a[1].s/a[1].t-b[1].s/b[1].t)[0];
+  let h=`<h2 style="font-size:30px">${weakest?`Your weakest area is ${TN[weakest[0]]}`:"Progress"}</h2>
+  <p class="mute">${weakest?`${Math.round(weakest[1].s/weakest[1].t*100)}% correct there. Use "Fresh questions from Claude" to drill it.`:""}</p>
+  <div class="bars">${["CA","CT","DI","DA"].map(t=>{ const b=by[t]; const p=b?Math.round(b.s/b.t*100):0; return `<div class="r"><span>${TN[t]}</span><div class="tr"><div class="fl" style="width:${p}%"></div></div><b>${b?p+"%":"—"}</b></div>` }).join("")}</div>
+  <h3 style="font-size:22px;margin-top:28px">Mistakes to redo (${ms.length})</h3>
+  ${ms.length?`<p class="mute">Questions you got wrong and haven't fixed yet. Get one right in a redo and it leaves this list.</p><button class="btn p" data-act="mist">Redo my last ${Math.min(15,ms.length)} mistakes</button>`:`<p class="mute">None — nice.</p>`}
+  <h3 style="font-size:22px;margin-top:28px">History</h3><div class="list">${S.attempts.slice().reverse().map(a=>{ const p=paper(a.pid); return `<div class="it"><b style="min-width:70px">${a.type==="CASE"?"Case":a.score+"/"+a.total}</b><span>${esc(p?p.name:"Removed set")} · ${TN[a.type]}</span><span class="mute" style="margin-left:auto;font-size:14px">${new Date(a.t).toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${fmt(a.secs)}</span></div>` }).join("")}</div>`;
+  return h;
+}
+
+/* ---- methods ---- */
+function methV(){
+  return `<h2 style="font-size:30px">Methods that win marks</h2><p class="mute">Read this on 22 December. Each box is one question type.</p><div class="meth">
+  <section><h3>"Is the information enough?" (A–E)</h3><p style="margin-top:0">About 9 of 60 questions use this format. You never need the final number, only whether you <i>could</i> get it.</p><ol><li>Read the question. Write what you need (e.g. "need x+y").</li><li>Statement 1 alone: enough? Yes → answer is A or D. No → B, C or E.</li><li>Statement 2 alone (forget statement 1!): enough? Now pick A/D or B.</li><li>Both failed alone? Combine. Enough → C, not → E.</li><li>A definite "No" is still an answer — it counts as enough.</li><li>Traps: "some… some" never links; counts vs percentages; hidden assumptions such as positive or whole numbers.</li></ol></section>
+  <section><h3>Critical thinking: find the type first</h3><ul><li><b>Assumption:</b> the missing link between premise and conclusion. Test: negate it — if the argument dies, it's the answer.</li><li><b>Weaken:</b> another cause; the sample isn't representative; reverse cause.</li><li><b>Strengthen:</b> rules out another cause, or adds a comparison group.</li><li><b>Paradox:</b> pick the fact that lets BOTH surprising facts be true.</li><li><b>Flaw:</b> correlation ≠ cause; intention ≠ outcome; word swap (customers → visitors).</li><li><b>Must be true:</b> no new ideas; follows strictly from the text.</li><li><b>EXCEPT:</b> four options do the job; find the odd one out.</li></ul></section>
+  <section><h3>Logic games (ordering)</h3><ol><li>Draw slots 1, 2, 3… first.</li><li>Fix the certain rules (e.g. Q = 3rd).</li><li>Place the blocks (pairs that must be next to each other).</li><li>"Could be true": find one working order. "Must be true": true in every order. "Cannot be true": test each option quickly.</li></ol></section>
+  <section><h3>Reading passages</h3><ul><li>Skim for structure: what does each paragraph DO?</li><li>Read the question, then go back to the exact line.</li><li>Kill extreme words: always, never, only, most, entirely.</li><li>"Implies/inferred" = one small step from the text, never a leap.</li><li>Primary purpose must cover the WHOLE passage.</li><li>Analogy: match the structure, not the topic.</li></ul></section>
+  <section><h3>Data interpretation</h3><ul><li>Read titles, units and "in thousands" before anything.</li><li>% change = (new − old) ÷ old.</li><li>Check which way a ratio runs (exports:imports vs imports:exports).</li><li>Watch for "cannot be determined": ratios don't give amounts; top-5 tables don't give totals.</li><li>Estimate first and eliminate; use the calculator only to confirm.</li></ul></section>
+  <section><h3>Business maths toolkit</h3><ul><li>Successive %: multiply factors (1.2 × 0.8 = 0.96).</li><li>Reverse %: price after 25% off = 180 → 180 ÷ 0.75.</li><li>Average speed = total distance ÷ total time.</li><li>Work: add rates (1/6 + 1/9). Worker-hours stay constant.</li><li>Mixtures: (high − mix) : (mix − low) = low : high quantities.</li><li>Sets: Total = A + B − both + neither.</li><li>Compound: P(1 + r)ⁿ; semi-annual → r/2, 2n.</li><li>Stuck? Plug in the answer options, or use easy numbers (100, 10).</li></ul></section>
+  <section><h3>Case study: 4-part answer</h3><p style="margin-top:0">About 10 minutes per question. Examiners want a clear decision backed by numbers.</p><ol><li><b>Answer first</b> in one line ("Yes, but only if…").</li><li><b>2–3 reasons with numbers</b>: margins, growth, cash vs debt, rent as a % of sales.</li><li><b>Risk:</b> the biggest thing that could go wrong.</li><li><b>Recommendation:</b> one concrete next step with a time frame.</li></ol><p>Quick checks: profit margin, revenue growth, cash vs debt, biggest cost line, key-person risk, competitors.</p></section>
+  <section><h3>Timing</h3><ul><li>2 minutes per question. Glance at the clock at Q5 (about 10 min) and Q10 (about 20 min).</li><li>Stuck past 2.5 minutes? Eliminate, guess, flag, move on.</li><li>Never leave a blank — there's a 20% chance even when guessing.</li><li>Reading: spend about 3 minutes per passage, then about 1.5 minutes per question.</li></ul></section>
+  </div>`;
+}
+
+/* ---- plan ---- */
+const PLAN=[
+ {k:"d17",d:"Thu 17 Dec",t:"Diagnostic",w:"Official Sample Test 1, sections I–IV, timed. Read every explanation; ask Claude about anything unclear."},
+ {k:"d18",d:"Fri 18 Dec",t:"Information completeness",w:"Read the A–E method on the Methods page. Then write a Claude set: Critical Thinking, focus \"information completeness\", 10 questions. Redo your mistakes."},
+ {k:"d19",d:"Sat 19 Dec",t:"Reasoning and maths",w:"Morning: Guide drills (Critical Thinking) plus a Claude Critical Thinking set. Afternoon: Guide drills (Data Analysis) plus a Claude Data Analysis set on your weak topics."},
+ {k:"d20",d:"Sun 20 Dec",t:"Case study day",w:"Bluey McCool's case: 3 questions in 30 minutes, then read Claude's feedback. Then Claude Practice Paper 1, Communication Analysis and Data Interpretation."},
+ {k:"d21",d:"Mon 21 Dec",t:"Full mock",w:"Official Sample Test 2 as a full mock (all four sections back to back) plus the Bridgebuilders case."},
+ {k:"d22",d:"Tue 22 Dec",t:"Light review",w:"Redo your mistakes. Mwayi Fresh Juices case (Claude paper). Read the Methods page. Early night."},
+ {k:"d23",d:"Wed 23 Dec",t:"Exam day",w:"Calculator, ID, water. 2 minutes per question. Never leave a blank."}];
+function planV(){
+  return `<h2 style="font-size:30px">Your 6-day plan</h2><p class="mute">About 1.5–2 hours on weekday evenings; the weekend does the heavy lifting. Tick days off as you go.</p>
+  ${PLAN.map(d=>`<label class="day ${S.plan[d.k]?"done":""}"><input type="checkbox" data-act="tick" data-k="${d.k}" ${S.plan[d.k]?"checked":""}><div><span class="mute" style="font-size:14px">${esc(d.d)}</span><h3>${esc(d.t)}</h3><span>${esc(d.w)}</span></div></label>`).join("")}`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const g=e.target.closest("[data-go]"); if(g){ if(S.view==="run"&&!confirmLeave()) return; S.view=g.dataset.go; render(); return }
+  const b=e.target.closest("[data-act]"); if(!b) return; const act=b.dataset.act;
+  if(act==="start") startRun(b.dataset.p, +b.dataset.s);
+  else if(act==="mock") startRun(b.dataset.p, 0, [1,2,3]);
+  else if(act==="nextsec"){ const r=S.res; startRun(r.pid, r.queue[0], r.queue.slice(1)) }
+  else if(act==="pick"){ const r=S.run; r.ans[r.qs[r.cur]]=b.dataset.l; save(); $("app").innerHTML=runV() }
+  else if(act==="jump"){ S.run.cur=+b.dataset.i; $("app").innerHTML=runV() }
+  else if(act==="prev"){ S.run.cur--; $("app").innerHTML=runV() }
+  else if(act==="next"){ const r=S.run; if(r.cur<r.qs.length-1){ r.cur++; $("app").innerHTML=runV(); window.scrollTo(0,0) } else trySubmit() }
+  else if(act==="flag"){ const r=S.run, id=r.qs[r.cur]; r.flag[id]=!r.flag[id]; $("app").innerHTML=runV() }
+  else if(act==="submit") trySubmit();
+  else if(act==="explain") explain(+b.dataset.i);
+  else if(act==="gen") generate();
+  else if(act==="delgen"){ if(b.dataset.sure){ S.gens=S.gens.filter(x=>x.id!==b.dataset.p); LS.set("gens",S.gens); if(db&&uid) db.doc("data/users/"+uid+"/gen_"+b.dataset.p).delete().catch(()=>{}); render() } else { b.dataset.sure=1; b.textContent="Tap again to remove" } }
+  else if(act==="case") openCase(b.dataset.p);
+  else if(act==="caserand"){ const a=[0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,3).sort(); S.cs.pick=a; render() }
+  else if(act==="casego"){ const c=S.cs; if(c.pick.length<1){ toast("Pick at least one question."); return } c.started=true; c.start=Date.now(); c.limit=S.untimed?0:30*60; save(); render() }
+  else if(act==="casegrade"){ readCase(); gradeCase() }
+  else if(act==="casereset"){ S.cs={pid:S.cs.pid,pick:[],ans:{},started:false,done:false,fb:""}; render() }
+  else if(act==="mist") startMistakes();
+});
+document.addEventListener("change", e=>{
+  const t=e.target;
+  if(t.id==="untimed"){ S.untimed=t.checked; return }
+  if(t.dataset.act==="pickq"){ const i=+t.dataset.i, p=S.cs.pick; if(t.checked){ if(p.length>=3){ t.checked=false; toast("The exam gives 3 questions — untick one first."); return } p.push(i); p.sort() } else S.cs.pick=p.filter(x=>x!==i) }
+  if(t.dataset.act==="tick"){ S.plan[t.dataset.k]=t.checked; LS.set("plan",S.plan); saveDoc("plan",{ticks:S.plan}); render() }
+});
+document.addEventListener("input", e=>{ if(e.target.matches(".case textarea")){ S.cs.ans[e.target.dataset.i]=e.target.value; save() } });
+document.addEventListener("keydown", e=>{
+  if(S.view!=="run"||e.target.matches("input,textarea")) return;
+  const k=e.key.toUpperCase(); if(L.includes(k)){ const r=S.run; r.ans[r.qs[r.cur]]=k; $("app").innerHTML=runV() }
+  if(e.key==="ArrowRight"&&S.run.cur<S.run.qs.length-1){ S.run.cur++; $("app").innerHTML=runV() }
+  if(e.key==="ArrowLeft"&&S.run.cur>0){ S.run.cur--; $("app").innerHTML=runV() }
+});
+function readCase(){ document.querySelectorAll(".case textarea").forEach(t=>S.cs.ans[t.dataset.i]=t.value) }
+function trySubmit(){
+  const r=S.run, left=r.qs.filter(id=>!r.ans[id]).length;
+  const b=document.querySelector("[data-act=submit]");
+  if(left && !(b&&b.dataset.sure)){ if(b){ b.dataset.sure=1; b.textContent=`${left} blank — tap again to finish` } toast(`${left} question${left>1?"s":""} unanswered. Guessing never costs marks.`); return }
+  submit();
+}
+function confirmLeave(){ const b=document.querySelector("[data-go=home]"); if(S._leave){ S._leave=0; S.run=null; S.view="home"; save(); return true } S._leave=1; toast("Section in progress — tap again to leave without saving."); setTimeout(()=>S._leave=0,3000); return false }
+
+/* ---------- persistence across reloads ---------- */
+function save(){ LS.set("live",{run:S.run, res:S.res, cs:S.cs, view:S.view}) }
+const live=LS.get("live",null);
+if(live){ if(live.run&&live.view==="run"&&getQ(live.run.qs[0])){ S.run=live.run; S.view="run" } else if(live.cs&&live.view==="case"&&paper(live.cs.pid)){ S.cs=live.cs; S.view="case" } else if(live.res&&live.view==="res"&&getQ(live.res.qs[0])){ S.res=live.res; S.view="res" } }
+
+setCd(); render();
+
+/* ---------- capabilities ---------- */
+(async()=>{ try{ const c=window.claude; if(!c||!c.use) return; sample=await c.use("sample") }catch(e){} })();
+(async()=>{ try{ const c=window.claude; if(!c||!c.use) return; const u=await c.use("user"); db=await c.use("db"); if(u&&db){ uid=await u.id(); if(uid) loadRemote() } }catch(e){} })();
+}
+</script>
+</body>
+</html>
