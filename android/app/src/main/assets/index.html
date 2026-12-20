@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BAT Prep</title>
-<meta name="claude:search" content="A personal practice app for the Business Admissions Test (BAT). It holds full timed sample papers, guide drills and fresh questions, marks answers with explanations, grades written case-study answers and tracks progress and mistakes. Similar to a GMAT-style test prep or exam trainer.">
+<meta name="claude:search" content="A personal practice app for the Business Admissions Test (BAT). It has a game-style path of levels, bosses, XP, ranks and badges, plus full timed sample papers, guide drills and fresh questions, with explanations, case-study grading and progress tracking. Similar to a GMAT-style test prep or exam trainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ nav button{background:transparent;border:0;color:#fff;opacity:.78;padding:8px 12
 nav button.on{opacity:1;background:rgba(255,255,255,.16);font-weight:600}
 </style>
 <header><div class="wrap"><h1>BAT Prep</h1><span class="cd" id="cd"></span>
-<nav id="nav"><button data-go="home" class="on">Practice</button><button data-go="progress">Progress</button><button data-go="methods">Methods</button><button data-go="plan">6-day plan</button></nav></div></header>
+<nav id="nav"><button data-go="levels" class="on">Levels</button><button data-go="home">Practice</button><button data-go="progress">Progress</button><button data-go="methods">Methods</button><button data-go="plan">6-day plan</button></nav></div></header>
 
 <style>
 main{padding:24px 0 60px}
@@ -99,7 +99,7 @@ svg text{font-family:Inter,sans-serif}
 <style>
 .res{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:28px;align-items:start}
 .score{background:var(--blue);color:#fff;border-radius:14px;padding:22px}
-.score b{font-family:Literata,serif;font-size:64px;line-height:1;display:block}
+.score>b{font-family:Literata,serif;font-size:64px;line-height:1;display:block}
 .rv{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 .rv.bad{border-left:5px solid var(--red)}
 .rv.good{border-left:5px solid var(--blue)}
@@ -135,6 +135,44 @@ details.st summary{cursor:pointer;color:var(--blue);font-size:14px}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
+<style>
+.lvhero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--blue);color:#fff;border-radius:16px;padding:24px;margin-bottom:8px}
+.lvhero h2{font-size:clamp(34px,5vw,48px);margin:2px 0 10px;color:#fff}
+.lvhero .btn.big{grid-column:1/-1;background:#fff;color:#0b4f8a;border-color:#fff;font-size:17px;font-weight:600}
+.mute2{opacity:.8;font-size:14px}
+.xpbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.xpbar i{display:block;height:100%;background:var(--blue);transition:width .6s}
+.lvhero .xpbar{background:rgba(255,255,255,.25)}.lvhero .xpbar i{background:#fff}.xpbar.big{height:14px}
+.lvstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lvstats div{background:rgba(255,255,255,.12);border-radius:10px;padding:10px;text-align:center}.lvstats b{display:block;font-family:Literata,serif;font-size:28px}.lvstats span{font-size:13px;opacity:.85}
+.wh{font-size:24px;margin:28px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);min-height:112px}
+.tile .num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--blue2);color:var(--blue);font-weight:700}
+.tile.done .num{background:var(--blue);color:#fff}.tile.boss .num{background:var(--ink);color:var(--bg)}
+.tile .tn{font-weight:600;font-size:16px}.tile .ts{font-size:14px}
+.tile.lock{opacity:.45;cursor:not-allowed}
+.tile:not(.lock):hover{border-color:var(--blue)}
+.stars span{color:var(--line);font-size:18px}.stars span.on{color:#d9a400}
+.bigstars .stars span{font-size:52px}.bigstars .stars span.on{animation:pop .5s ease-out both}.bigstars .stars span.on:nth-child(2){animation-delay:.15s}.bigstars .stars span.on:nth-child(3){animation-delay:.3s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.bd{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;opacity:.45}.bd.on{opacity:1;border-color:#d9a400}
+.medal{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#d9a400;color:#fff;font-size:18px}
+.bd:not(.on) .medal{background:var(--line)}
+.lvbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lvbar .prog{flex:1;min-width:120px;height:12px;background:var(--line);border-radius:99px;overflow:hidden}.lvbar .prog i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.combo{font-weight:700;padding:4px 10px;border-radius:99px;background:var(--pane)}.combo.hot{background:#d9a400;color:#fff}
+.xpc{font-family:Literata,serif;font-weight:700;color:var(--blue);font-size:20px}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}.fb.ok{background:var(--blue2)}.fb.no{background:var(--red2)}
+.lvintro{max-width:680px}.card{background:var(--blue2);border-radius:12px;padding:16px;margin:12px 0}
+.lvend{max-width:560px;margin:0 auto;text-align:center}
+.gbox{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;text-align:left}
+.gx{font-family:Literata,serif;font-size:30px;font-weight:700;color:var(--blue)}
+.gp{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:2px 0}
+.rankup{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600}
+.nbadge{display:flex;gap:10px;align-items:center;margin-top:8px}
+@media(max-width:820px){.lvhero{grid-template-columns:minmax(0,1fr)}}
+</style>
 <main><div class="wrap" id="app"><p class="mute">Loading your papers…</p></div></main>
 <div class="toast" id="toast"></div>
 
@@ -144,7 +182,7 @@ details.st summary{cursor:pointer;color:var(--blue);font-size:14px}
 <script>
 {
 const P = window.PAPERS || [];
-const TN = {CA:"Communication Analysis", CT:"Critical Thinking", DI:"Data Interpretation", DA:"Data Analysis", CASE:"Case Study"};
+const TN = {CA:"Communication Analysis", CT:"Critical Thinking", DI:"Data Interpretation", DA:"Data Analysis", CASE:"Case Study", LV:"Level"};
 const IC = ["Statement 1 ALONE is enough, but statement 2 alone is not.","Statement 2 ALONE is enough, but statement 1 alone is not.","NEITHER alone is enough, but BOTH TOGETHER are enough.","EACH statement ALONE is enough.","Statements 1 and 2 TOGETHER are NOT enough."];
 const L = ["A","B","C","D","E"];
 const EXAM = new Date(2026,11,23);
@@ -152,7 +190,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const opts = q => q.ic ? IC : q.o;
 
-let S = {view:"home", run:null, res:null, cs:null, attempts:[], gens:[], plan:{}, untimed:false};
+let S = {view:"levels", lv:null, run:null, res:null, cs:null, attempts:[], gens:[], plan:{}, untimed:false};
 let sample = null, db = null, uid = null, tick = null;
 const APK = !!window.Android, WEB = "https://claude.ai/artifact/9wtX9TdHwbkZ9tF3YFBYHy";
 const NOCL = "This part needs Claude. Open the online BAT Prep (signed in to Claude) to use it: ";
@@ -169,14 +207,14 @@ async function loadRemote(){
     const snap = await c.get();
     if(snap.metadata && snap.metadata.fromCache && !snap.docs.length) return;
     const at = [], gs = []; let plan = null;
-    snap.docs.forEach(d => { const v = d.data(); if(d.id.startsWith("att_")) at.push(v); else if(d.id.startsWith("gen_")) gs.push(v); else if(d.id==="plan") plan = v.ticks; });
+    snap.docs.forEach(d => { const v = d.data(); if(d.id.startsWith("att_")) at.push(v); else if(d.id.startsWith("gen_")) gs.push(v); else if(d.id==="plan") plan = v.ticks; else if(d.id==="game") mergeG(v); });
     const ids = new Set(S.attempts.map(a=>a.t));
     at.forEach(a => { if(!ids.has(a.t)) S.attempts.push(a) });
     S.attempts.sort((a,b)=>a.t-b.t);
     const gids = new Set(S.gens.map(g=>g.id)); gs.forEach(g => { if(!gids.has(g.id)) S.gens.push(g) });
     if(plan) S.plan = Object.assign({}, plan, S.plan);
     LS.set("attempts",S.attempts); LS.set("gens",S.gens); LS.set("plan",S.plan);
-    if(S.view==="home"||S.view==="progress"||S.view==="plan") render();
+    if(["home","progress","plan","levels"].includes(S.view)) render();
   }catch(e){}
 }
 
@@ -241,10 +279,13 @@ function stimHTML(st){
 /* ---------- views ---------- */
 function render(){
   clearInterval(tick); tick=null;
-  try{ if(APK) window.Android.keepScreenOn(S.view==="run"||(S.view==="case"&&S.cs&&S.cs.started&&!S.cs.done)) }catch(e){}
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===S.view || (S.view!=="progress"&&S.view!=="methods"&&S.view!=="plan"&&b.dataset.go==="home")));
+  try{ if(APK) window.Android.keepScreenOn(S.view==="run"||S.view==="lvl"||(S.view==="case"&&S.cs&&S.cs.started&&!S.cs.done)) }catch(e){}
+  const navOn = S.view==="lvl"? "levels" : (S.view==="run"||S.view==="res")&&((S.run&&S.run.lv)||(S.res&&S.res.lv))? "levels" : ["levels","progress","methods","plan"].includes(S.view)? S.view : "home";
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.go===navOn));
   const v=S.view, a=$("app");
   if(v==="home") a.innerHTML=home();
+  else if(v==="levels") a.innerHTML=levelsV();
+  else if(v==="lvl") a.innerHTML=lvlV();
   else if(v==="run"){ a.innerHTML=runV(); startTick() }
   else if(v==="res") a.innerHTML=resV();
   else if(v==="case"){ a.innerHTML=caseV(); if(S.cs.started && !S.cs.done) startTick() }
@@ -262,7 +303,7 @@ function home(){
   <div class="secs">${["CA","CT","DI","DA"].map(t=>`<div class="sec"><b>15 Qs</b><span>${TN[t]}</span></div>`).join("")}<div class="sec"><b>3 Qs</b><span>Case study, written</span></div></div></div>
   <div class="today"><span class="tag">Today's plan</span><h3 style="margin-top:8px">${esc(nextDay.d)}: ${esc(nextDay.t)}</h3><p class="mute" style="font-size:15px">${esc(nextDay.w)}</p>
   <p style="font-size:15px">${at.length? `So far: <b>${ok}/${tot}</b> correct (${Math.round(ok/tot*100)}%) across ${at.length} section${at.length>1?"s":""}.` : "No sections done yet. Start with Official Sample Test 1, Communication Analysis."}</p>
-  <button class="btn s" data-go="plan">See the full plan</button></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-go="plan">See the full plan</button><button class="btn s p" data-go="levels">Levels: ${esc(rankOf(G.xp).name)}, ${G.xp} XP</button></div></div></div>
   <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:12px"><h2 style="font-size:28px;margin:0">Papers</h2>
   <label style="display:flex;gap:8px;align-items:center;font-size:15px"><input type="checkbox" id="untimed" ${S.untimed?"checked":""} style="width:20px;height:20px"> Practise without the timer</label></div>
   <div class="papers">${allPapers().map(paperCard).join("")}</div>
@@ -284,9 +325,9 @@ function paperCard(p){
 }
 
 /* ---- run ---- */
-function startRun(pid, si, queue){
+function startRun(pid, si, queue, extra){
   const p=paper(pid), qs=flat(p,si), mins=p.sections[si].minutes||30;
-  S.run={pid, si, qs:qs.map(x=>x.id), ans:{}, flag:{}, cur:0, start:Date.now(), limit:S.untimed?0:mins*60, queue:queue||[]};
+  S.run={pid, si, qs:qs.map(x=>x.id), ans:{}, flag:{}, cur:0, start:Date.now(), limit:(S.untimed&&!(extra&&extra.lv))?0:mins*60, queue:queue||[], lv:extra?extra.lv:null, acc:extra?extra.acc:null};
   S.view="run"; render(); save();
 }
 function startMistakes(){
@@ -301,7 +342,7 @@ function getQ(id){
 }
 function runV(){
   const r=S.run, x=getQ(r.qs[r.cur]); if(!x){ S.view="home"; return home() }
-  const pTitle = r.pid==="_mist"? "Redo my mistakes" : `${paper(r.pid).name} · ${TN[x.type]}`;
+  const pTitle = r.pid==="_mist"? "Redo my mistakes" : r.lv? `${LV.find(z=>z.id===r.lv).n} · ${TN[x.type]}` : `${paper(r.pid).name} · ${TN[x.type]}`;
   const stim = x.g.stim || x.g.stim2 ? `<div class="stim">${stimHTML(x.g.stim)}${x.g.stim2? `<div class="ttl"></div>`+stimHTML(x.g.stim2):""}</div>` : "";
   const o = opts(x.q);
   return `<div class="runbar" style="margin:-24px -16px 0;padding:0"><div class="wrap"><span class="clock" id="clock">${r.limit?fmt(r.limit):"Untimed"}</span>
@@ -334,15 +375,23 @@ function submit(){
   } else {
     const fixed = r.qs.filter(id=>r.ans[id]===getQ(id).q.a); const m=LS.get("fixed",[]); LS.set("fixed", m.concat(fixed));
   }
+  const order=r.qs.map(id=>{ const x=getQ(id); return !!x && r.ans[id]===x.q.a });
+  res.lv=r.lv; res.acc=r.acc;
+  if(r.pid==="_mist") res.g=finishGame({order, score:res.score, total:res.total, fixed:res.score});
+  else if(r.lv && r.acc){ r.acc.score+=res.score; r.acc.total+=res.total; r.acc.order=r.acc.order.concat(order);
+    res.g = r.queue.length? null : finishGame({lv:r.lv, score:r.acc.score, total:r.acc.total, order:r.acc.order}); }
+  else res.g=finishGame({lv:r.lv||null, score:res.score, total:res.total, order, left: r.limit? Math.max(0,r.limit-res.secs) : null});
   S.res=res; S.run=null; S.view="res"; render(); save();
 }
 function resV(){
   const r=S.res, pct=Math.round(r.score/r.total*100);
-  const title = r.pid==="_mist"? "Mistakes redo" : `${paper(r.pid).name} · ${TN[paper(r.pid).sections[r.si].type]}`;
+  const LB = r.lv? LV.find(z=>z.id===r.lv) : null;
+  const title = r.pid==="_mist"? "Mistakes redo" : LB? `${LB.n}${LB.fin?` · ${TN[paper(r.pid).sections[r.si].type]}`:""}` : `${paper(r.pid).name} · ${TN[paper(r.pid).sections[r.si].type]}`;
+  const bossLine = !LB? "" : LB.fin&&!r.g? `<p style="margin-bottom:0"><b>Final boss running total: ${r.acc.score}/${r.acc.total}.</b> You need 36/60 at the end.</p>` : r.g? `<p style="margin-bottom:0;font-size:20px"><b>${r.g.pass?"Boss beaten!":"The boss won this time."}</b>${LB.fin?` ${r.acc.score}/60 overall.`:""}</p>${r.g.stars?`<div class="bigstars" style="margin-top:4px">${starStr(r.g.stars)}</div>`:""}` : "";
   const verdict = pct>=80? "Strong. Keep this pace." : pct>=60? "Solid base — the explanations below are where the next marks are." : "Good — this shows exactly what to work on. Read every explanation below.";
   const nxt = r.queue && r.queue.length? `<button class="btn p" data-act="nextsec" style="width:100%;margin-top:12px;background:#fff;color:#0b4f8a">Next section →</button>`:"";
-  let h=`<h2 style="font-size:30px">${esc(title)}</h2><div class="res"><div><div class="score"><b>${r.score}/${r.total}</b>${pct}% · ${fmt(r.secs)} used<p style="margin-bottom:0">${verdict}</p>${nxt}</div>
-  <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${r.pid!=="_mist"?`<button class="btn" data-act="start" data-p="${r.pid}" data-s="${r.si}">Retake this section</button>`:""}<button class="btn" data-go="home">Back to papers</button></div></div><div>`;
+  let h=`<h2 style="font-size:30px">${esc(title)}</h2><div class="res"><div><div class="score"><b>${r.score}/${r.total}</b>${pct}% · ${fmt(r.secs)} used<p style="margin-bottom:0">${verdict}</p>${bossLine}${nxt}</div>${gameBox(r.g)}
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${LB&&!(LB.fin&&!r.g)?`<button class="btn" data-act="lvgo" data-id="${LB.id}">Fight again</button><button class="btn" data-go="levels">All levels</button>`:r.pid!=="_mist"&&!LB?`<button class="btn" data-act="start" data-p="${r.pid}" data-s="${r.si}">Retake this section</button>`:""}<button class="btn" data-go="home">Back to papers</button></div></div><div>`;
   r.qs.forEach((id,i)=>{ const x=getQ(id); if(!x) return; const mine=r.ans[id], ok=mine===x.q.a, o=opts(x.q);
     h+=`<div class="rv ${ok?"good":"bad"}" id="rv${i}"><b>Q${i+1}.</b> ${ok?"Correct":mine?`You chose ${mine}, answer is ${x.q.a}`:`Not answered — answer is ${x.q.a}`}
     ${x.g.stim||x.g.stim2?`<details class="st"><summary>Show passage / data</summary><div class="stim" style="position:static;max-height:none;margin-top:8px">${stimHTML(x.g.stim)}${stimHTML(x.g.stim2)}</div></details>`:""}
@@ -448,7 +497,7 @@ function mistakes(){
   return [...seen.values()];
 }
 function progV(){
-  const at=S.attempts.filter(a=>a.type!=="CASE");
+  const at=S.attempts.filter(a=>a.type!=="CASE"&&a.type!=="LV");
   if(!S.attempts.length) return `<h2 style="font-size:30px">Progress</h2><div class="empty">Finish a section and your scores, weak spots and mistakes appear here.</div>`;
   const by={}; at.forEach(a=>{ by[a.type]=by[a.type]||{s:0,t:0,n:0}; by[a.type].s+=a.score; by[a.type].t+=a.total; by[a.type].n++ });
   const ms=mistakes(); const weakest=Object.entries(by).sort((a,b)=>a[1].s/a[1].t-b[1].s/b[1].t)[0];
@@ -457,7 +506,7 @@ function progV(){
   <div class="bars">${["CA","CT","DI","DA"].map(t=>{ const b=by[t]; const p=b?Math.round(b.s/b.t*100):0; return `<div class="r"><span>${TN[t]}</span><div class="tr"><div class="fl" style="width:${p}%"></div></div><b>${b?p+"%":"—"}</b></div>` }).join("")}</div>
   <h3 style="font-size:22px;margin-top:28px">Mistakes to redo (${ms.length})</h3>
   ${ms.length?`<p class="mute">Questions you got wrong and haven't fixed yet. Get one right in a redo and it leaves this list.</p><button class="btn p" data-act="mist">Redo my last ${Math.min(15,ms.length)} mistakes</button>`:`<p class="mute">None — nice.</p>`}
-  <h3 style="font-size:22px;margin-top:28px">History</h3><div class="list">${S.attempts.slice().reverse().map(a=>{ const p=paper(a.pid); return `<div class="it"><b style="min-width:70px">${a.type==="CASE"?"Case":a.score+"/"+a.total}</b><span>${esc(p?p.name:"Removed set")} · ${TN[a.type]}</span><span class="mute" style="margin-left:auto;font-size:14px">${new Date(a.t).toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${fmt(a.secs)}</span></div>` }).join("")}</div>`;
+  <h3 style="font-size:22px;margin-top:28px">History</h3><div class="list">${S.attempts.slice().reverse().map(a=>{ const p=paper(a.pid), lvN=a.type==="LV"&&(LV.find(z=>z.id===a.key)||{}).n; return `<div class="it"><b style="min-width:70px">${a.type==="CASE"?"Case":a.score+"/"+a.total}</b><span>${esc(lvN||(p?p.name:"Removed set"))} · ${TN[a.type]}</span><span class="mute" style="margin-left:auto;font-size:14px">${new Date(a.t).toLocaleString([], {weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${fmt(a.secs)}</span></div>` }).join("")}</div>`;
   return h;
 }
 
@@ -489,13 +538,175 @@ function planV(){
   ${PLAN.map(d=>`<label class="day ${S.plan[d.k]?"done":""}"><input type="checkbox" data-act="tick" data-k="${d.k}" ${S.plan[d.k]?"checked":""}><div><span class="mute" style="font-size:14px">${esc(d.d)}</span><h3>${esc(d.t)}</h3><span>${esc(d.w)}</span></div></label>`).join("")}`;
 }
 
+/* ---------- game: levels, XP, ranks, badges ---------- */
+const RANKS=[[0,"Trainee"],[300,"Analyst"],[800,"Associate"],[1500,"Manager"],[2500,"Director"],[4000,"BAT Ready"]];
+const qid=(p,s,g,arr)=>arr.map(q=>`${p}|${s}|${g}|${q}`);
+const LV=[
+ {id:"l1",w:1,n:"The A–E method",card:"Decide whether you COULD answer; don't solve it. Check statement 1 alone (A/D or B/C/E), then statement 2 alone, then both together. A definite 'No' counts as enough.",qs:qid("st1",1,0,[12,13,14])},
+ {id:"l2",w:1,n:"Find the assumption",card:"An assumption is the missing link between the premise and the conclusion. Negation test: flip the option. If the argument collapses, that's the answer.",qs:qid("st1",1,0,[4,9]).concat(qid("guide",1,0,[1]))},
+ {id:"l3",w:1,n:"Weaken or strengthen",card:"Weaken: another cause, a biased sample or reverse cause. Strengthen: rule out another cause or add evidence of the same thing at the right time.",qs:qid("st1",1,0,[5,1]).concat(qid("guide",1,0,[2]))},
+ {id:"l4",w:1,n:"Reading for the main idea",card:"Main idea or title must cover the WHOLE passage. For 'EXCEPT', find the one option the passage never says. For 'why mention X', ask what job X does in its paragraph.",qs:qid("guide",0,0,[0,1,2])},
+ {id:"l5",w:1,n:"Percent change in data",card:"% change = (new − old) ÷ old. Read the units first. Growth of 10% a year: go back a year by dividing by 1.1.",qs:qid("st1",2,0,[0,1]).concat(qid("st1",2,1,[0]))},
+ {id:"l6",w:1,n:"Business maths basics",card:"Percent of a whole: part ÷ whole. Minimum needed: target − what you have. Fixed charge plus per-unit charge: take off the fixed part first.",qs:qid("st1",3,0,[5,6,11])},
+ {id:"l7",w:2,n:"Argument traps",card:"Paradox: pick the fact that lets BOTH facts be true. Must be true: no new ideas. Parallel: copy the structure, not the topic. Flaw: intention ≠ outcome; correlation ≠ cause.",qs:qid("st1",1,0,[0,2,3,6]).concat(qid("guide",1,0,[3]))},
+ {id:"l8",w:2,n:"A–E with numbers",card:"Count unknowns and equations, but remember you may only need a combination (like A+B+C). A ratio gives proportions, not amounts.",qs:qid("st1",2,3,[0,1,2]).concat(qid("guide",2,1,[0,1]))},
+ {id:"l9",w:2,n:"Puzzles and completions",card:"Logic games: draw the slots first, place fixed items, then the blocks that must stay together. To complete an argument, pick what makes the 'because' clause true.",qs:qid("st1",1,0,[10,11,7,8]).concat(qid("guide",1,0,[0]))},
+ {id:"l10",w:2,n:"A full passage",card:"Skim first: what does each paragraph DO? Then for each question go back to the exact line. Cross out extreme words like always, never and only.",qs:qid("st1",0,1,[0,1,2,3,4])},
+ {id:"l11",w:2,n:"Reading charts",card:"Lowest time wins a race. Percent decrease uses the OLD value. Speed up by 20% means time ÷ 1.2, not time × 0.8.",qs:qid("st1",2,2,[0,1,2,3]).concat(qid("st1",2,1,[1]))},
+ {id:"l12",w:2,n:"Rates, ratios and sets",card:"Work: add the rates. Worker-hours stay constant. Sets: total = sum − (exactly two) − 2×(all three). Ages: the gap between two people never changes.",qs:qid("st1",3,0,[0,4,9,13]).concat(qid("guide",3,0,[1]))},
+ {id:"l13",w:2,n:"Tricky maths",card:"Stuck? Plug in the answer options or try easy numbers. Doubling time: count the doublings. Worst case: take everything except what you need first.",qs:qid("guide",3,0,[4,6,2]).concat(qid("st1",3,0,[12,7]))},
+ {id:"b1",w:3,boss:1,n:"Boss: Communication Analysis",p:"cp1",s:0},
+ {id:"b2",w:3,boss:1,n:"Boss: Critical Thinking",p:"cp1",s:1},
+ {id:"b3",w:3,boss:1,n:"Boss: Data Interpretation",p:"cp1",s:2},
+ {id:"b4",w:3,boss:1,n:"Boss: Data Analysis",p:"cp1",s:3},
+ {id:"fb",w:3,boss:1,fin:1,n:"Final boss: full mock",p:"st2"}];
+const WORLDS={1:["World 1 · Warm-ups","3 questions each. Get 2 right to unlock the next level. You see the answer right after each question."],2:["World 2 · Level ups","5 questions each. Get 4 right to move on. Opens after World 1."],3:["World 3 · Bosses","Real exam conditions: 15 questions, 30 minutes, no answers until the end. Get 9 right to win. Bosses open after World 1; the final boss (all 4 sections, 36/60 to win) opens after 2 bosses."]};
+const BADGES=[["first","First steps","Clear level 1"],["ae","A–E master","3 stars on both A–E levels"],["c5","Combo ×5","5 right in a row"],["c10","Combo ×10","10 right in a row"],["perfect","Perfect","100% on any level"],["w1","World 1 done","Clear every warm-up"],["w2","World 2 done","Clear every level up"],["clock","Beat the clock","Win a 15-question section with 5+ minutes left"],["boss","Boss slayer","Beat any boss"],["allboss","Boss hunter","Beat all four section bosses"],["final","BAT ready","Beat the final boss"],["streak3","On fire","Practise 3 days in a row"],["fixer","Fixer","Fix 5 mistakes in one redo"]];
+let G=LS.get("game",null);
+if(!G) G={xp:S.attempts.reduce((a,x)=>a+(x.score||0)*10,0), lv:{}, badges:{}, days:[], best:0};
+function saveG(){ LS.set("game",G); saveDoc("game",G) }
+function mergeG(r){ if(!r) return; G.xp=Math.max(G.xp,r.xp||0); G.best=Math.max(G.best||0,r.best||0); Object.entries(r.lv||{}).forEach(([k,v])=>{ if(!G.lv[k]||v.stars>G.lv[k].stars) G.lv[k]=v }); Object.assign(G.badges, r.badges||{}); G.days=[...new Set((G.days||[]).concat(r.days||[]))].sort(); LS.set("game",G) }
+function rankOf(xp){ let i=0; RANKS.forEach((r,k)=>{ if(xp>=r[0]) i=k }); return {i, name:RANKS[i][1], at:RANKS[i][0], next:RANKS[i+1]||null} }
+const lvDone = id => !!(G.lv[id] && G.lv[id].stars>0);
+function lvOpen(L){
+  const w1=LV.filter(x=>x.w===1), w2=LV.filter(x=>x.w===2), all1=w1.every(x=>lvDone(x.id));
+  if(L.w===1){ const i=w1.indexOf(L); return i===0 || lvDone(w1[i-1].id) }
+  if(L.w===2){ const i=w2.indexOf(L); return all1 && (i===0 || lvDone(w2[i-1].id)) }
+  if(L.fin) return LV.filter(x=>x.boss&&!x.fin&&lvDone(x.id)).length>=2;
+  return all1;
+}
+const need = n => n<=3? 2 : n<=5? 4 : n<=15? 9 : 36;
+const starsFor = (s,t) => s<need(t)? 0 : s/t>=0.9? 3 : s/t>=0.75? 2 : 1;
+function today(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0") }
+function dayStreak(){ const set=new Set(G.days||[]); let n=0; const d=new Date(); if(!set.has(today())) d.setDate(d.getDate()-1); for(;;){ const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); if(set.has(k)){ n++; d.setDate(d.getDate()-1) } else break } return n }
+/* Award XP and badges for a finished set. order = list of true/false in question order. */
+function finishGame(o){
+  const before=rankOf(G.xp).name, parts=[], nb=[];
+  const badge=k=>{ if(!G.badges[k]){ G.badges[k]=Date.now(); nb.push(k) } };
+  const right=o.order.filter(Boolean).length; parts.push([`${right} right × 10`, right*10]);
+  let k=0, combo=0, best=0; o.order.forEach(ok=>{ if(ok){ k++; if(k>1) combo+=Math.min(2*(k-1),10); best=Math.max(best,k) } else k=0 });
+  if(combo) parts.push([`Combo bonus (best streak ${best})`, combo]);
+  if(o.speed) parts.push(["Speed bonus", o.speed]);
+  G.best=Math.max(G.best||0,best); if(best>=5) badge("c5"); if(best>=10) badge("c10");
+  let stars=0, pass=false;
+  if(o.lv){
+    const L=LV.find(x=>x.id===o.lv); stars=starsFor(o.score,o.total); pass=stars>0;
+    const prev=G.lv[o.lv], first=pass&&!lvDone(o.lv);
+    if(pass){ G.lv[o.lv]={stars:Math.max(stars,prev?prev.stars:0), best:Math.max(o.score,prev?prev.best:0)};
+      const bonus=L.fin?500:L.boss?200:50; parts.push([first?"Level cleared":"Replay clear", first?bonus:Math.round(bonus/5)]);
+      if(o.score===o.total){ parts.push(["Perfect!",50]); badge("perfect") }
+      if(o.lv==="l1") badge("first");
+      if(G.lv.l1&&G.lv.l1.stars===3&&G.lv.l8&&G.lv.l8.stars===3) badge("ae");
+      if(LV.filter(x=>x.w===1).every(x=>lvDone(x.id))) badge("w1");
+      if(LV.filter(x=>x.w===2).every(x=>lvDone(x.id))) badge("w2");
+      if(L.boss){ badge("boss"); if(LV.filter(x=>x.boss&&!x.fin).every(x=>lvDone(x.id))) badge("allboss") }
+      if(L.fin) badge("final");
+    }
+  }
+  if(o.left!=null && o.total>=15 && o.score>=need(15) && o.left>=300){ const b=Math.min(50,Math.floor(o.left/60)*5); parts.push(["Beat the clock",b]); badge("clock") }
+  if(o.fixed>=5) badge("fixer");
+  const xp=parts.reduce((a,p)=>a+p[1],0); G.xp+=xp;
+  if(!(G.days||[]).includes(today())) G.days=(G.days||[]).concat(today());
+  if(dayStreak()>=3) badge("streak3");
+  saveG();
+  const after=rankOf(G.xp).name;
+  return {xp, parts, nb, stars, pass, best, rankUp: after!==before? after : null};
+}
+function gameBox(g, dark){
+  if(!g) return "";
+  const r=rankOf(G.xp), pct=r.next? Math.round((G.xp-r.at)/(r.next[0]-r.at)*100) : 100;
+  return `<div class="gbox ${dark?"dk":""}"><div class="gx">+${g.xp} XP</div>
+  ${g.parts.map(p=>`<div class="gp"><span>${esc(p[0])}</span><b>+${p[1]}</b></div>`).join("")}
+  ${g.rankUp?`<div class="rankup">New rank: ${esc(g.rankUp)}</div>`:""}
+  ${g.nb.map(k=>{ const b=BADGES.find(x=>x[0]===k); return `<div class="nbadge"><span class="medal">★</span><span><b>Badge: ${esc(b[1])}</b><br><span style="font-size:13px">${esc(b[2])}</span></span></div>` }).join("")}
+  <div class="gp" style="margin-top:8px"><span>${esc(r.name)} · ${G.xp} XP</span><span>${r.next?`${r.next[0]-G.xp} to ${esc(r.next[1])}`:"Top rank"}</span></div><div class="xpbar"><i style="width:${pct}%"></i></div></div>`;
+}
+const starStr = n => `<span class="stars" aria-label="${n} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=n?"on":""}">★</span>`).join("")}</span>`;
+
+function levelsV(){
+  const r=rankOf(G.xp), pct=r.next? Math.round((G.xp-r.at)/(r.next[0]-r.at)*100):100, st=dayStreak(), nb=Object.keys(G.badges).length;
+  const next=LV.find(L=>lvOpen(L)&&!lvDone(L.id));
+  let h=`<div class="lvhero"><div><span class="mute2">Your rank</span><h2>${esc(r.name)}</h2>
+  <div class="xpbar big"><i style="width:${pct}%"></i></div><p style="margin:6px 0 0">${G.xp} XP${r.next?` · ${r.next[0]-G.xp} XP to <b>${esc(r.next[1])}</b>`:" · top rank"}</p></div>
+  <div class="lvstats"><div><b>${st}</b><span>day streak</span></div><div><b>${G.best||0}</b><span>best combo</span></div><div><b>${nb}/${BADGES.length}</b><span>badges</span></div></div>
+  ${next?`<button class="btn p big" data-act="lvgo" data-id="${next.id}">${lvDone(LV[0].id)?"Continue":"Start"}: ${esc(next.n)}</button>`:""}</div>`;
+  [1,2,3].forEach(w=>{
+    h+=`<h3 class="wh">${esc(WORLDS[w][0])}</h3><p class="mute" style="margin-top:0;font-size:15px">${esc(WORLDS[w][1])}</p><div class="tiles">`;
+    LV.filter(L=>L.w===w).forEach(L=>{ const i=LV.indexOf(L)+1, open=lvOpen(L), d=G.lv[L.id];
+      const sub = L.fin? "4 sections · 60 Qs" : L.boss? "15 Qs · 30 min" : `${L.qs.length} Qs`;
+      h+=`<button class="tile ${open?"":"lock"} ${d&&d.stars?"done":""} ${L.boss?"boss":""}" ${open?`data-act="lvgo" data-id="${L.id}"`:"disabled"}>
+      <span class="num">${L.fin?"★":L.boss?"B":i}</span><span class="tn">${esc(L.n)}</span><span class="ts">${open? (d? starStr(d.stars)+` <span class="mute">best ${d.best}</span>`: sub) : "Locked"}</span></button>` });
+    h+=`</div>`;
+  });
+  h+=`<h3 class="wh">Badges</h3><div class="badges">${BADGES.map(b=>`<div class="bd ${G.badges[b[0]]?"on":""}"><span class="medal">★</span><span><b>${esc(b[1])}</b><br><span class="mute" style="font-size:13px">${esc(b[2])}</span></span></div>`).join("")}</div>
+  <p class="mute" style="font-size:14px;margin-top:20px">Practice papers and mocks earn XP too: 10 per right answer, combo bonuses, and a bonus for beating the clock.</p>`;
+  return h;
+}
+function lvGo(id){
+  const L=LV.find(x=>x.id===id); if(!L||!lvOpen(L)) return;
+  if(L.fin){ startRun(L.p,0,[1,2,3],{lv:L.id, acc:{score:0,total:0,order:[]}}); return }
+  if(L.boss){ startRun(L.p,L.s,[],{lv:L.id}); return }
+  S.lv={id, qs:L.qs.filter(q=>getQ(q)), i:0, ans:{}, stage:"intro", combo:0, speed:0, qt:0, start:0, xp:0};
+  S.view="lvl"; render(); save();
+}
+function lvlV(){
+  const s=S.lv, L=LV.find(x=>x.id===s.id), n=s.qs.length;
+  if(s.stage==="intro") return `<div class="lvintro"><span class="tag">Level ${LV.indexOf(L)+1} · ${n} questions</span><h2 style="font-size:34px;margin-top:10px">${esc(L.n)}</h2>
+   <div class="card"><b>Method card</b><p style="margin-bottom:0">${esc(L.card)}</p></div>
+   <p class="mute">Get ${need(n)} of ${n} right to clear it. +10 XP a question, combo bonus for answers in a row, +5 speed bonus for answering inside 2 minutes.</p>
+   <div class="qnav"><button class="btn p" data-act="lvstart">Start level</button><button class="btn" data-go="levels">Back</button></div></div>`;
+  if(s.stage==="done") return lvDoneV();
+  const id=s.qs[s.i], x=getQ(id), mine=s.ans[id], o=opts(x.q), ok=mine===x.q.a;
+  const stim = x.g.stim || x.g.stim2 ? `<div class="stim">${stimHTML(x.g.stim)}${x.g.stim2?stimHTML(x.g.stim2):""}</div>` : "";
+  return `<div class="lvbar"><button class="btn s" data-act="lvquit">Quit</button><div class="prog"><i style="width:${(s.i+(mine?1:0))/n*100}%"></i></div>
+   <span class="combo ${s.combo>=2?"hot":""}">Combo ×${s.combo}</span><span class="xpc">${s.xp} XP</span></div>
+   <p class="mute" style="margin:12px 0 0;font-size:14px">${esc(L.n)} — question ${s.i+1} of ${n}</p>
+   <div class="qgrid ${stim?"":"solo"}">${stim}<div>
+   ${x.q.ic?`<p class="mute" style="font-size:14px;margin-top:0">"Is the information enough?" Decide if you <i>could</i> answer.</p>`:""}
+   <div class="qtext">${esc(x.q.q)}</div>
+   <div class="opts">${o.map((t,i)=>{ const l=L_[i]; const cls= mine? (l===x.q.a?"right":l===mine?"wrong":"") : ""; return `<button class="opt ${cls}" ${mine?"disabled":`data-act="lvpick" data-l="${l}"`}><span class="l">${l}</span><span>${esc(t)}</span></button>` }).join("")}</div>
+   ${mine?`<div class="fb ${ok?"ok":"no"}"><b>${ok?`Correct! +${s.last} XP`:`Not quite. The answer is ${x.q.a}.`}</b><div style="margin-top:6px">${esc(x.q.ex||"")}</div></div>
+   <div class="qnav"><button class="btn p" data-act="lvnext">${s.i<n-1?"Next question":"See results"}</button></div>`:""}
+   </div></div>`;
+}
+const L_=["A","B","C","D","E"];
+function lvPick(l){
+  const s=S.lv, id=s.qs[s.i]; if(s.ans[id]) return;
+  const x=getQ(id); s.ans[id]=l; const ok=l===x.q.a;
+  if(ok){ s.combo++; let add=10+(s.combo>1?Math.min(2*(s.combo-1),10):0); if((Date.now()-s.qt)/1000<=120){ add+=5; s.speed+=5 } s.last=add; s.xp+=add } else { s.combo=0; s.last=0 }
+  save(); $("app").innerHTML=lvlV();
+  const fb=document.querySelector(".fb"); if(fb) fb.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function lvNext(){
+  const s=S.lv; if(s.i<s.qs.length-1){ s.i++; s.qt=Date.now(); save(); render(); return }
+  const order=s.qs.map(id=>s.ans[id]===getQ(id).q.a), score=order.filter(Boolean).length;
+  s.g=finishGame({lv:s.id, score, total:s.qs.length, order, speed:s.speed});
+  const rec={t:Date.now(), pid:"lv:"+s.id, key:s.id, type:"LV", score, total:s.qs.length, secs:Math.round((Date.now()-s.start)/1000), wrong:s.qs.filter(id=>s.ans[id]!==getQ(id).q.a), ans:s.ans};
+  S.attempts.push(rec); LS.set("attempts",S.attempts); saveDoc("att_"+rec.t, rec);
+  s.stage="done"; save(); render();
+}
+function lvDoneV(){
+  const s=S.lv, L=LV.find(x=>x.id===s.id), g=s.g, score=s.qs.filter(id=>s.ans[id]===getQ(id).q.a).length;
+  const nxt=LV[LV.indexOf(L)+1];
+  return `<div class="lvend ${g.pass?"win":""}"><h2 style="font-size:36px">${g.pass?(score===s.qs.length?"Perfect!":"Level cleared!"):"So close"}</h2>
+   <div class="bigstars">${starStr(g.stars)}</div><p style="font-size:20px;margin:6px 0">${score} of ${s.qs.length} right</p>
+   ${g.pass?"":`<p>You need ${need(s.qs.length)} right to clear it. Read the explanations, then try again.</p>`}
+   ${gameBox(g)}
+   <div class="qnav" style="justify-content:center">${g.pass&&nxt&&lvOpen(nxt)?`<button class="btn p" data-act="lvgo" data-id="${nxt.id}">Next: ${esc(nxt.n)}</button>`:""}<button class="btn ${g.pass?"":"p"}" data-act="lvgo" data-id="${L.id}">${g.pass?"Replay":"Try again"}</button><button class="btn" data-go="levels">All levels</button></div></div>`;
+}
+
 /* ---------- events ---------- */
 document.addEventListener("click", e=>{
-  const g=e.target.closest("[data-go]"); if(g){ if(S.view==="run"&&!confirmLeave()) return; S.view=g.dataset.go; render(); return }
+  const g=e.target.closest("[data-go]"); if(g){ if(S.view==="run"&&!confirmLeave()) return; if(S.view==="lvl"&&S.lv&&S.lv.stage==="q"&&g.closest("nav")&&!confirmLeave()) return; S.view=g.dataset.go; render(); return }
   const b=e.target.closest("[data-act]"); if(!b) return; const act=b.dataset.act;
   if(act==="start") startRun(b.dataset.p, +b.dataset.s);
   else if(act==="mock") startRun(b.dataset.p, 0, [1,2,3]);
-  else if(act==="nextsec"){ const r=S.res; startRun(r.pid, r.queue[0], r.queue.slice(1)) }
+  else if(act==="nextsec"){ const r=S.res; startRun(r.pid, r.queue[0], r.queue.slice(1), r.lv?{lv:r.lv, acc:r.acc}:null) }
+  else if(act==="lvgo") lvGo(b.dataset.id);
+  else if(act==="lvstart"){ S.lv.stage="q"; S.lv.start=Date.now(); S.lv.qt=Date.now(); save(); render() }
+  else if(act==="lvpick") lvPick(b.dataset.l);
+  else if(act==="lvnext") lvNext();
+  else if(act==="lvquit"){ if(b.dataset.sure){ S.lv=null; S.view="levels"; save(); render() } else { b.dataset.sure=1; b.textContent="Tap again to quit" } }
   else if(act==="pick"){ const r=S.run; r.ans[r.qs[r.cur]]=b.dataset.l; save(); $("app").innerHTML=runV() }
   else if(act==="jump"){ S.run.cur=+b.dataset.i; $("app").innerHTML=runV() }
   else if(act==="prev"){ S.run.cur--; $("app").innerHTML=runV() }
@@ -520,6 +731,7 @@ document.addEventListener("change", e=>{
 });
 document.addEventListener("input", e=>{ if(e.target.matches(".case textarea")){ S.cs.ans[e.target.dataset.i]=e.target.value; save() } });
 document.addEventListener("keydown", e=>{
+  if(S.view==="lvl"&&S.lv&&S.lv.stage==="q"&&!e.target.matches("input,textarea")){ const k=e.key.toUpperCase(), id=S.lv.qs[S.lv.i]; if(L.includes(k)&&!S.lv.ans[id]) lvPick(k); else if(e.key==="Enter"&&S.lv.ans[id]) lvNext(); return }
   if(S.view!=="run"||e.target.matches("input,textarea")) return;
   const k=e.key.toUpperCase(); if(L.includes(k)){ const r=S.run; r.ans[r.qs[r.cur]]=k; $("app").innerHTML=runV() }
   if(e.key==="ArrowRight"&&S.run.cur<S.run.qs.length-1){ S.run.cur++; $("app").innerHTML=runV() }
@@ -532,12 +744,12 @@ function trySubmit(){
   if(left && !(b&&b.dataset.sure)){ if(b){ b.dataset.sure=1; b.textContent=`${left} blank — tap again to finish` } toast(`${left} question${left>1?"s":""} unanswered. Guessing never costs marks.`); return }
   submit();
 }
-function confirmLeave(){ const b=document.querySelector("[data-go=home]"); if(S._leave){ S._leave=0; S.run=null; S.view="home"; save(); return true } S._leave=1; toast("Section in progress — tap again to leave without saving."); setTimeout(()=>S._leave=0,3000); return false }
+function confirmLeave(){ const b=document.querySelector("[data-go=home]"); if(S._leave){ S._leave=0; S.run=null; S.lv=null; S.view="levels"; save(); return true } S._leave=1; toast("Section in progress — tap again to leave without saving."); setTimeout(()=>S._leave=0,3000); return false }
 
 /* ---------- persistence across reloads ---------- */
-function save(){ LS.set("live",{run:S.run, res:S.res, cs:S.cs, view:S.view}) }
+function save(){ LS.set("live",{run:S.run, res:S.res, cs:S.cs, lv:S.lv, view:S.view}) }
 const live=LS.get("live",null);
-if(live){ if(live.run&&live.view==="run"&&getQ(live.run.qs[0])){ S.run=live.run; S.view="run" } else if(live.cs&&live.view==="case"&&paper(live.cs.pid)){ S.cs=live.cs; S.view="case" } else if(live.res&&live.view==="res"&&getQ(live.res.qs[0])){ S.res=live.res; S.view="res" } }
+if(live){ if(live.lv&&live.view==="lvl"&&getQ(live.lv.qs[0])){ S.lv=live.lv; S.view="lvl" } else if(live.run&&live.view==="run"&&getQ(live.run.qs[0])){ S.run=live.run; S.view="run" } else if(live.cs&&live.view==="case"&&paper(live.cs.pid)){ S.cs=live.cs; S.view="case" } else if(live.res&&live.view==="res"&&getQ(live.res.qs[0])){ S.res=live.res; S.view="res" } }
 
 setCd(); render();
 
