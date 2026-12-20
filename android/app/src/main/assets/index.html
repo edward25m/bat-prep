@@ -164,7 +164,8 @@ details.st summary{cursor:pointer;color:var(--blue);font-size:14px}
 .combo{font-weight:700;padding:4px 10px;border-radius:99px;background:var(--pane)}.combo.hot{background:#d9a400;color:#fff}
 .xpc{font-family:Literata,serif;font-weight:700;color:var(--blue);font-size:20px}
 .fb{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}.fb.ok{background:var(--blue2)}.fb.no{background:var(--red2)}
-.lvintro{max-width:680px}.card{background:var(--blue2);border-radius:12px;padding:16px;margin:12px 0}
+.lvintro{max-width:720px}.lesson{white-space:pre-wrap;font-size:18px;line-height:1.65;background:var(--pane);border-radius:12px;padding:18px 20px;margin:10px 0 4px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.steps3 div{background:var(--blue2);border-radius:10px;padding:12px}.steps3 b{display:block;color:var(--blue);font-size:17px}.steps3 span{font-size:14px}.card{background:var(--blue2);border-radius:12px;padding:16px;margin:12px 0}
 .lvend{max-width:560px;margin:0 auto;text-align:center}
 .gbox{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;text-align:left}
 .gx{font-family:Literata,serif;font-size:30px;font-weight:700;color:var(--blue)}
@@ -542,26 +543,110 @@ function planV(){
 const RANKS=[[0,"Trainee"],[300,"Analyst"],[800,"Associate"],[1500,"Manager"],[2500,"Director"],[4000,"BAT Ready"]];
 const qid=(p,s,g,arr)=>arr.map(q=>`${p}|${s}|${g}|${q}`);
 const LV=[
- {id:"l1",w:1,n:"The A–E method",card:"Decide whether you COULD answer; don't solve it. Check statement 1 alone (A/D or B/C/E), then statement 2 alone, then both together. A definite 'No' counts as enough.",qs:qid("st1",1,0,[12,13,14])},
- {id:"l2",w:1,n:"Find the assumption",card:"An assumption is the missing link between the premise and the conclusion. Negation test: flip the option. If the argument collapses, that's the answer.",qs:qid("st1",1,0,[4,9]).concat(qid("guide",1,0,[1]))},
- {id:"l3",w:1,n:"Weaken or strengthen",card:"Weaken: another cause, a biased sample or reverse cause. Strengthen: rule out another cause or add evidence of the same thing at the right time.",qs:qid("st1",1,0,[5,1]).concat(qid("guide",1,0,[2]))},
- {id:"l4",w:1,n:"Reading for the main idea",card:"Main idea or title must cover the WHOLE passage. For 'EXCEPT', find the one option the passage never says. For 'why mention X', ask what job X does in its paragraph.",qs:qid("guide",0,0,[0,1,2])},
- {id:"l5",w:1,n:"Percent change in data",card:"% change = (new − old) ÷ old. Read the units first. Growth of 10% a year: go back a year by dividing by 1.1.",qs:qid("st1",2,0,[0,1]).concat(qid("st1",2,1,[0]))},
- {id:"l6",w:1,n:"Business maths basics",card:"Percent of a whole: part ÷ whole. Minimum needed: target − what you have. Fixed charge plus per-unit charge: take off the fixed part first.",qs:qid("st1",3,0,[5,6,11])},
- {id:"l7",w:2,n:"Argument traps",card:"Paradox: pick the fact that lets BOTH facts be true. Must be true: no new ideas. Parallel: copy the structure, not the topic. Flaw: intention ≠ outcome; correlation ≠ cause.",qs:qid("st1",1,0,[0,2,3,6]).concat(qid("guide",1,0,[3]))},
- {id:"l8",w:2,n:"A–E with numbers",card:"Count unknowns and equations, but remember you may only need a combination (like A+B+C). A ratio gives proportions, not amounts.",qs:qid("st1",2,3,[0,1,2]).concat(qid("guide",2,1,[0,1]))},
- {id:"l9",w:2,n:"Puzzles and completions",card:"Logic games: draw the slots first, place fixed items, then the blocks that must stay together. To complete an argument, pick what makes the 'because' clause true.",qs:qid("st1",1,0,[10,11,7,8]).concat(qid("guide",1,0,[0]))},
- {id:"l10",w:2,n:"A full passage",card:"Skim first: what does each paragraph DO? Then for each question go back to the exact line. Cross out extreme words like always, never and only.",qs:qid("st1",0,1,[0,1,2,3,4])},
- {id:"l11",w:2,n:"Reading charts",card:"Lowest time wins a race. Percent decrease uses the OLD value. Speed up by 20% means time ÷ 1.2, not time × 0.8.",qs:qid("st1",2,2,[0,1,2,3]).concat(qid("st1",2,1,[1]))},
- {id:"l12",w:2,n:"Rates, ratios and sets",card:"Work: add the rates. Worker-hours stay constant. Sets: total = sum − (exactly two) − 2×(all three). Ages: the gap between two people never changes.",qs:qid("st1",3,0,[0,4,9,13]).concat(qid("guide",3,0,[1]))},
- {id:"l13",w:2,n:"Tricky maths",card:"Stuck? Plug in the answer options or try easy numbers. Doubling time: count the doublings. Worst case: take everything except what you need first.",qs:qid("guide",3,0,[4,6,2]).concat(qid("st1",3,0,[12,7]))},
+ {id:"l4",w:1,n:"Reading the main idea",card:"The right main idea covers the WHOLE passage. For EXCEPT, find the one option the passage never says.",qs:qid("guide",0,0,[0,1,2]),
+  learn:[
+   {h:"What reading questions test",t:"Each BAT passage is about 300–400 words, with 5 questions.\n\nYou need NO outside knowledge. Every answer is in the text.\n\nThe common types: main idea, a detail, something implied, why the author mentions something, and EXCEPT."},
+   {h:"How to read the passage",t:"Read fast, for the structure, not the details.\n\nAfter each paragraph, say in a few words what it DOES:\n• gives background\n• shows a problem\n• gives two opinions\n• gives a solution\n\nYou'll go back to the details later, when a question asks."},
+   {h:"Main idea and best title",t:"The right answer covers the WHOLE passage.\n\nWrong answers are usually:\n• too narrow: only one paragraph\n• too broad: much bigger than the passage\n• not in the passage at all"},
+   {h:"Worked example",t:"Passage: para 1 says mobile money spread fast; para 2 lists its weaknesses; para 3 gives the debate about its future.\n\n'The weaknesses of mobile money' → too narrow (only para 2). ✗\n'Banking in Africa' → too broad. ✗\n'How mobile money changed banking, and its limits' → covers all three. ✓"},
+   {h:"EXCEPT questions",t:"Four options ARE in the passage. One is not.\n\nGo through the options one by one and find each in the text. The one you can't find is your answer.\n\nWatch for options that sound sensible but were never actually said."}],
+  try:[{q:"Kiosks in Blantyre's markets once sold only airtime. Over the last five years many began offering mobile-money services, phone charging and printing. Owners say these services now bring in more money than airtime. However, some worry that market rents are rising faster than their income.\n\nWhich best states the main idea?",o:["Airtime is no longer sold in Blantyre.","Market kiosks have widened what they offer, though costs are a concern.","Phone charging is the most popular kiosk service.","Rents in Blantyre are the highest in Malawi.","Kiosk owners plan to close their businesses."],a:"B",hint:"Which option covers BOTH the change and the worry?",ex:"B covers the whole text: new services (the change) and rising rents (the worry). A and E are never said; C and D are not in the text."}]},
+ {id:"l6",w:1,n:"Business maths basics",card:"Part = % × whole. % = part ÷ whole. Reverse a discount by dividing. Take a fixed charge off first.",qs:qid("st1",3,0,[5,6,11]),
+  learn:[
+   {h:"Percent means 'out of 100'",t:"25% = 25 out of 100 = 0.25.\n\nYou may use a calculator in the BAT, so the hard part is setting the sum up correctly, not doing it."},
+   {h:"Three sums cover most questions",t:"1. Percent OF: 30% of 450 = 0.30 × 450 = 135\n\n2. WHAT percent: 135 out of 450 = 135 ÷ 450 = 0.30 = 30%\n\n3. REVERSE: after 25% off, a price is 180. The original = 180 ÷ 0.75 = 240\n(not 180 + 25%, which is the classic trap)"},
+   {h:"Worked example",t:"A test has 95 questions. You need 60% to pass. You've got 37 right so far. How many more do you need?\n\nStep 1: target = 0.60 × 95 = 57\nStep 2: still needed = 57 − 37 = 20\n\nAnswer: 20"},
+   {h:"Fixed charge + per unit",t:"A call costs K400 for the first 3 minutes, then K50 per extra minute. The bill is K1,000. How long was the call?\n\nStep 1: take off the fixed part: 1,000 − 400 = 600\nStep 2: extra minutes: 600 ÷ 50 = 12\nStep 3: add the first 3 minutes: 12 + 3 = 15 minutes\n\nTrap: forgetting step 3."}],
+  try:[{q:"A shirt costs K12,000 after a 20% discount. What was its original price?",o:["K9,600","K14,000","K14,400","K15,000","K16,000"],a:"D",hint:"After 20% off you pay 80%. So 0.8 × original = 12,000.",ex:"12,000 ÷ 0.8 = 15,000. C (14,400) is the trap: adding 20% to 12,000."},
+       {q:"40 of a team's 160 agents are on leave. What percentage of the agents are working?",o:["25%","40%","60%","75%","80%"],a:"D",hint:"First find how many are working.",ex:"160 − 40 = 120 working. 120 ÷ 160 = 0.75 = 75%. A (25%) is the share on leave."}]},
+ {id:"l5",w:1,n:"Percent change in data",card:"% change = (new − old) ÷ old. Read the units first. Going back a year at 10% growth: divide by 1.1.",qs:qid("st1",2,0,[0,1]).concat(qid("st1",2,1,[0])),
+  learn:[
+   {h:"Read the table before the questions",t:"Spend 20 seconds on:\n• the title\n• the units ('in thousands'? 'per cent'?)\n• what each row and column means\n\nIt saves you from most silly mistakes."},
+   {h:"Percent change",t:"% change = (new − old) ÷ old × 100\n\nSales 80 → 100: (100 − 80) ÷ 80 = 25% UP\nSales 100 → 80: (80 − 100) ÷ 100 = 20% DOWN\n\nSame gap of 20, different %. Always divide by the OLD (starting) value."},
+   {h:"Growth every year",t:"Growing 10% a year means × 1.1 each year.\nGoing BACK one year means ÷ 1.1.\n\nWorked example: in 2000 there were 20,000. Growth is 10% a year. What was 1998?\n1999 = 20,000 ÷ 1.1 = 18,182\n1998 = 18,182 ÷ 1.1 = 16,529"},
+   {h:"Share of a total",t:"Share = part ÷ total.\n\nTo find who has the biggest SHARE, work out each share. Don't just look at the biggest number: a big number can be a small share of an even bigger total."}],
+  try:[{q:"An agent made 120 calls on Monday and 150 calls on Tuesday. By what percentage did calls increase?",o:["20%","25%","30%","125%","150%"],a:"B",hint:"(new − old) ÷ old. Which day is 'old'?",ex:"(150 − 120) ÷ 120 = 30 ÷ 120 = 25%. A (20%) divides by 150, the wrong base."},
+       {q:"Monthly revenue fell from K50 million to K40 million. What was the percentage decrease?",o:["10%","20%","25%","40%","80%"],a:"B",hint:"Divide the fall by the starting value.",ex:"Fall = 10. 10 ÷ 50 = 20%. C (25%) divides by 40, the new value."}]},
+ {id:"l2",w:1,n:"Find the assumption",card:"An assumption is the hidden bridge between the evidence and the conclusion. Negate an option: if the argument collapses, that's the answer.",qs:qid("st1",1,0,[4,9]).concat(qid("guide",1,0,[1])),
+  learn:[
+   {h:"Every argument has two parts",t:"Evidence (premise): the facts given.\nConclusion: what they want you to believe.\n\nFind the conclusion by looking for: therefore, so, hence, thus, clearly, as a result."},
+   {h:"The assumption is the hidden bridge",t:"\"Chikondi studied hard, so she will pass the BAT.\"\n\nEvidence: studied hard.\nConclusion: will pass.\nHidden bridge: studying hard is ENOUGH to pass.\n\nThe argument needs that idea but never says it. That's the assumption."},
+   {h:"The negation test",t:"Put NOT into an option.\nIf the argument falls apart → it's the assumption.\nIf the argument still stands → it isn't.\n\nNOT: \"studying hard is enough to pass\" → then the conclusion doesn't follow. ✓ So it was the assumption."},
+   {h:"Common wrong answers",t:"• Too strong: 'surely', 'always', 'the only way'. Assumptions are usually modest.\n• Nice but not needed: true-sounding facts the argument doesn't rely on.\n• Opposite job: options that actually weaken the argument."}],
+  try:[{q:"\"Our new call script mentions the free router, so agents using it will make more sales.\"\n\nThe argument assumes that:",o:["Agents like the new script.","Customers value a free router enough for it to affect their decision.","Routers are cheap for the company to give away.","Every agent will use the new script.","Competitors do not offer free routers."],a:"B",hint:"Use the negation test: 'Customers do NOT care about a free router' — does the argument survive?",ex:"If customers don't care about the router, mentioning it won't lift sales. The argument collapses, so B is the bridge. D is too strong: the claim is only about agents who use it."}]},
+ {id:"l3",w:1,n:"Weaken or strengthen",card:"Weaken: another cause, a biased sample or reverse cause. Strengthen: rule out another cause or add a comparison group.",qs:qid("st1",1,0,[5,1]).concat(qid("guide",1,0,[2])),
+  learn:[
+   {h:"Weaken = make it LESS likely",t:"You don't have to prove the conclusion false. You just have to make it less believable.\n\nThe three classic weakeners:\n1. Another cause explains the result\n2. The sample isn't representative\n3. Cause and effect are the wrong way round"},
+   {h:"Worked example: another cause",t:"\"Litter collected fell 40% after the anti-litter campaign, so the campaign worked.\"\n\nWeakener: the council cut the number of litter collectors that year.\n\nNow less litter COLLECTED could mean fewer collectors, not less littering."},
+   {h:"Strengthen = make it MORE likely",t:"The best strengtheners:\n• rule out another cause\n• add a comparison: \"A similar town with no campaign saw no change.\"\n• show the link actually happened"},
+   {h:"Watch the direction",t:"Read the question twice. Is it weaken, strengthen, or EXCEPT?\n\nMany wrong answers do exactly the OPPOSITE job. That's the trap.\n\nTip: next to each option, write + (helps) or − (hurts)."}],
+  try:[{q:"\"Since our agents started work at 7:30 instead of 8:00, sales have risen. So starting earlier increases sales.\"\n\nWhich of the following most WEAKENS the argument?",o:["Agents say they prefer starting early.","A big price promotion began in the same week as the new start time.","Sales figures were checked by the finance team.","Customers are more likely to answer calls in the morning.","Other teams still start at 8:00."],a:"B",hint:"Look for another cause of the rise in sales.",ex:"The promotion could explain the sales rise, so the early start may not be the cause. D actually strengthens the argument."}]},
+ {id:"l1",w:1,n:"The A–E method",card:"Decide whether you COULD answer; don't solve it. Statement 1 alone, then statement 2 alone, then both together. A definite 'No' counts as enough.",qs:qid("st1",1,0,[12,13,14]),
+  learn:[
+   {h:"A different kind of question",t:"About 9 of the 60 BAT questions are 'Is the information enough?' questions.\n\nYou DON'T solve them. You only decide whether you COULD.\n\nThe 5 answer choices are always the same:\nA: statement 1 alone is enough\nB: statement 2 alone is enough\nC: you need both together\nD: each one alone is enough\nE: even both together are not enough"},
+   {h:"The routine, in 3 steps",t:"Step 1: statement (1) alone. Enough?\n  Yes → the answer is A or D\n  No → the answer is B, C or E\n\nStep 2: statement (2) alone. FORGET statement 1 completely. Enough?\n\nStep 3: only if both failed alone, combine them. Enough → C. Not → E."},
+   {h:"Worked example",t:"What is x?\n(1) x + y = 10\n(2) y = 4\n\n(1) alone: two unknowns → can't find x. ✗\n(2) alone: says nothing about x. ✗\nTogether: x = 10 − 4 = 6 ✓\n\nAnswer: C"},
+   {h:"Two tricks to remember",t:"1. A definite NO is still an answer.\n\"Is x bigger than 5? (1) x = 3.\" → You know: NO. So statement 1 IS enough.\n\n2. 'Some' + 'some' never connect.\n\"Some doctors overcharge. Some doctors are surgeons.\" → They may be different doctors. → E."}],
+  try:[{ic:true,q:"How old is Grace?\n(1) Grace is 4 years older than Tiya.\n(2) Tiya is 20.",a:"C",hint:"Does (1) alone give a number? Does (2) alone say anything about Grace?",ex:"(1) alone: we don't know Tiya's age ✗. (2) alone: nothing about Grace ✗. Together: 24 ✓ → C."},
+       {ic:true,q:"Is the number n even?\n(1) n = 2k, where k is a whole number.\n(2) n + 1 is odd.",a:"D",hint:"Check each statement completely on its own.",ex:"(1): 2 × anything whole is even → yes. (2): if n + 1 is odd, n is even → yes. Each alone works → D."}]},
+ {id:"l10",w:2,n:"A full passage",card:"Skim first: what does each paragraph DO? Then for each question go back to the exact line. Cross out extreme words like always, never and only.",qs:qid("st1",0,1,[0,1,2,3,4]),
+  learn:[
+   {h:"Timing for a passage",t:"A passage with 5 questions gets about 10 minutes:\n• about 3 minutes to read\n• about 1.5 minutes per question\n\nIf a question takes over 2.5 minutes, guess, flag it and move on."},
+   {h:"'Inferred' or 'implied'",t:"The answer is ONE small step from the text, never a big leap.\n\nIf the text says 'some', the answer can't say 'most'.\nIf the text says 'may', the answer can't say 'will'.\n\nCross out options with extreme words: always, never, only, all, entirely."},
+   {h:"'Why does the author mention X?'",t:"X is a tool. Ask: what JOB does it do in its paragraph?\n• an example of something\n• evidence for a claim\n• a contrast\n• background\n\nWorked example: 'Strategic planning is a classic expression of rationalist thinking.' → it's an EXAMPLE of rationalist thinking."},
+   {h:"Attitude and analogy",t:"Attitude: BAT authors are usually moderate. Think 'cautious', 'balanced', 'qualified support'. Extreme answers like 'outraged' or 'dismissive' are rarely right.\n\nAnalogy: match the LOGIC, not the topic. A story about cats can match a passage about banks."}],
+  try:[{q:"\"A firm's sales rose after it hired more agents. Managers note that the new agents mostly took calls at peak times that existing agents could not answer.\"\n\nWhich can be inferred?",o:["New agents sell more than existing agents.","Before the hiring, some peak-time calls were going unanswered.","The firm will hire more agents next year.","Existing agents work slowly.","Sales will keep rising every month."],a:"B",hint:"One small step only. Which option follows directly from 'calls existing agents could not answer'?",ex:"If existing agents couldn't answer some peak calls, those calls were going unanswered before: one small step. The others are leaps or are never mentioned."}]},
+ {id:"l11",w:2,n:"Reading charts",card:"Lowest time wins a race. Percent decrease uses the OLD value. 20% faster means time ÷ 1.2, not time × 0.8.",qs:qid("st1",2,2,[0,1,2,3]).concat(qid("st1",2,1,[1])),
+  learn:[
+   {h:"Three chart types",t:"Bar chart: compare amounts.\nLine chart: change over time.\nPie chart: shares of a total (they add up to 100%).\n\nAlways read the title, the axis labels and the units first."},
+   {h:"Lower can be better",t:"For race times, costs, waiting times and defects, LOWER is better.\n\nRead what 'winner' or 'best' means in the question before you pick the biggest bar."},
+   {h:"Speed and time",t:"If you go X% FASTER, time = old time ÷ (1 + X%).\n\nWorked example: 50 m took 6 s. Run 20% faster:\n6 ÷ 1.2 = 5 s ✓\nNOT 6 × 0.8 = 4.8 s ✗ (the trap)"},
+   {h:"When the answer is 'cannot be determined'",t:"A chart of a RATIO (like exports ÷ imports) can't tell you the actual amounts.\n\nA 'top 5' table can't tell you the total for everyone.\n\nIf the data truly isn't there, E ('cannot be determined') is right. Don't be scared to pick it."}],
+  try:[{q:"An agent's average call time fell from 5 minutes on Monday to 4 minutes on Tuesday. By what percentage did it fall?",o:["1%","4%","20%","25%","80%"],a:"C",hint:"Divide by the OLD value.",ex:"(5 − 4) ÷ 5 = 20%. D (25%) divides by 4, the new value."},
+       {q:"A runner covers 50 m in 10 seconds. If she runs 25% faster, how long will 50 m take?",o:["7.5 s","8 s","8.5 s","9 s","12.5 s"],a:"B",hint:"Faster → time ÷ 1.25.",ex:"10 ÷ 1.25 = 8 s. A (7.5 s) is the trap of taking 25% off the time."}]},
+ {id:"l7",w:2,n:"Argument traps",card:"Paradox: pick the fact that lets BOTH facts be true. Must be true: no new ideas. Parallel: copy the structure. Flaw: intention ≠ outcome; correlation ≠ cause.",qs:qid("st1",1,0,[0,2,3,6]).concat(qid("guide",1,0,[3])),
+  learn:[
+   {h:"Explain the paradox",t:"Two facts seem to clash. The right answer lets BOTH be true at the same time.\n\nExample: \"Prices were cut 30%, yet revenue rose.\"\nAnswer: many more units were sold.\nPrice down + volume way up = revenue up. Both facts now fit."},
+   {h:"Must be true",t:"Use ONLY what is stated. No outside knowledge, no 'probably'.\n\nExample: \"Miticide kills ALL mites in the area sprayed.\"\nSo any live mite found there later MUST have arrived after spraying."},
+   {h:"Spot the flaw",t:"The most common flaws:\n• Correlation ≠ cause (two things happen together; one didn't cause the other)\n• Plans ≠ results ('students PLAN to…' ≠ 'graduates DO…')\n• Word swap ('customers' in the evidence, 'visitors' in the conclusion)\n• Small or biased sample"},
+   {h:"Parallel reasoning",t:"Copy the STRUCTURE, not the topic. Rewrite it with letters:\n\n\"All managers attend Monday's meeting. Chikondi attends. So Chikondi is a manager.\"\n= All A are B. x is B. So x is A. (flawed)\n\nFind the option with the same skeleton."}],
+  try:[{q:"\"Most agents who use the new headset make more sales than those who don't. So the headset causes higher sales.\"\n\nThe reasoning is flawed because it:",o:["ignores the possibility that the best agents chose the new headset first.","does not say how much the headsets cost.","does not define what counts as a sale.","assumes customers can see the headset.","relies on figures from only one month."],a:"A",hint:"Correlation or cause? Could something else explain both?",ex:"Strong agents may pick the new headset AND sell more, so the headset need not be the cause. This is correlation mistaken for cause."}]},
+ {id:"l8",w:2,n:"A–E with numbers",card:"Count unknowns and equations, but you may only need a combination (like A + B + C). A ratio gives proportions, not amounts.",qs:qid("st1",2,3,[0,1,2]).concat(qid("guide",2,1,[0,1])),
+  learn:[
+   {h:"Unknowns vs equations",t:"To find two unknowns you usually need two different equations.\n\nx + y = 10 alone → x and y unknown.\nAdd x − y = 2 → x = 6, y = 4."},
+   {h:"Sometimes a combination is enough",t:"If the question asks for x + y, you might not need x and y separately.\n\n\"What is x + y? (1) 2x + 2y = 14\"\n→ x + y = 7. Statement 1 is enough, even though x and y stay unknown."},
+   {h:"Ratios vs amounts",t:"A ratio or a % tells you proportions only.\n\n\"Boys:girls = 3:5. How many girls?\" → Can't tell without a total.\n\nYou need at least ONE actual number to get an amount."},
+   {h:"Hidden facts",t:"Words like 'whole number', 'positive' or 'people' (you can't have half a person) can make one equation enough.\n\n\"2x + 3y = 12, x and y positive whole numbers\" → only x = 3, y = 2 works."}],
+  try:[{ic:true,q:"What is the value of x + y?\n(1) 3x + 3y = 21\n(2) x − y = 1",a:"A",hint:"Divide statement 1 by 3.",ex:"(1): x + y = 7 ✓. (2) alone gives no total ✗. So A."}]},
+ {id:"l12",w:2,n:"Rates, ratios and sets",card:"Work: add the rates. Worker-hours stay constant. Sets: total = A + B − both + neither. Ages: the gap never changes.",qs:qid("st1",3,0,[0,4,9,13]).concat(qid("guide",3,0,[1])),
+  learn:[
+   {h:"Work rates",t:"If A does a job in 6 hours, A's rate is 1/6 of the job per hour.\n\nWorking together, ADD the rates:\n1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 per hour → 2 hours for the whole job."},
+   {h:"Worker-hours",t:"10 workers × 12 hours = 120 worker-hours for one job.\n\nA job twice as big = 240 worker-hours.\nWith 12 workers: 240 ÷ 12 = 20 hours."},
+   {h:"Ratios and ages",t:"Ratio 3:5 with 48 people → 3 + 5 = 8 parts → 1 part = 6 → 18 and 30.\n\nAges: the GAP between two people never changes. Use the gap to set up the equation."},
+   {h:"Sets (overlaps)",t:"Two groups:\nTotal = A + B − both + neither\n\nWorked example: 60 people, 35 like tea, 30 like coffee, 10 like neither.\nAt least one = 50.\nBoth = 35 + 30 − 50 = 15."}],
+  try:[{q:"Pump A fills a tank in 4 hours; pump B fills it in 12 hours. Working together, how long do they take?",o:["2 hours","3 hours","4 hours","6 hours","8 hours"],a:"B",hint:"Add 1/4 and 1/12.",ex:"1/4 + 1/12 = 3/12 + 1/12 = 4/12 = 1/3 per hour → 3 hours. E (8) is the trap of averaging."},
+       {q:"Of 50 staff, 30 sell data bundles, 25 sell devices and 10 sell neither. How many sell both?",o:["5","10","15","20","25"],a:"C",hint:"First work out how many sell at least one.",ex:"At least one = 50 − 10 = 40. Both = 30 + 25 − 40 = 15."}]},
+ {id:"l9",w:2,n:"Puzzles and logic games",card:"Draw the slots first, place fixed items, then the blocks that must stay together. To complete an argument, pick what makes the 'because' clause true.",qs:qid("st1",1,0,[10,11,7,8]).concat(qid("guide",1,0,[0])),
+  learn:[
+   {h:"Draw the slots",t:"Write the positions: 1 2 3 4 5 6\n\nWrite each rule in shorthand:\n• 'Q is third' → Q = 3\n• 'R immediately before N' → RN (a block)\n• 'K sometime before F' → K…F"},
+   {h:"Fixed things first",t:"1. Put in the fixed items (Q = 3).\n2. Place the blocks where they fit (RN needs two slots side by side).\n3. Whatever is left goes in the gaps.\n\nThe games repeat across 2 questions, so your drawing saves time twice."},
+   {h:"Worked example",t:"Four people A, B, C, D stand in a line. B is 2nd. C stands immediately after A.\n\nSlots: _ B _ _\nThe AC block needs two slots side by side → only 3–4 is free.\nSo A = 3, C = 4, and D = 1.\n\nOrder: D B A C"},
+   {h:"Know the question type",t:"Could be true: find ONE order that works.\nMust be true: true in EVERY order that works.\nCannot be true: rule out each option.\n\n'Complete the argument': choose the reason that makes the 'because…' actually support the claim."}],
+  try:[{q:"Three meetings X, Y and Z are held on Monday, Tuesday and Wednesday, one per day. Y is not on Monday. Z is the day immediately after X.\n\nWhich must be true?",o:["Y is on Wednesday.","X is on Tuesday.","Z is on Monday.","Y is on Tuesday.","X is on Wednesday."],a:"A",hint:"The XZ block fits Mon–Tue or Tue–Wed. Which leaves Y off Monday?",ex:"X Tue, Z Wed would put Y on Monday ✗. So X Mon, Z Tue, Y Wed."}]},
+ {id:"l13",w:2,n:"Tricky maths",card:"Stuck? Plug in the answer options or try easy numbers. Doubling time: count the doublings. Worst case: take everything except what you need first.",qs:qid("guide",3,0,[4,6,2]).concat(qid("st1",3,0,[12,7])),
+  learn:[
+   {h:"Plug in the answers",t:"When the algebra feels hard, test the options in the question.\n\nStart with C (the middle value). If it's too big, try the smaller options; if too small, the bigger ones.\n\nMost questions fall in two or three tries."},
+   {h:"Use easy numbers",t:"If a question uses letters or only percentages, invent easy numbers:\n• prices → 100\n• counts → 10\n\nWork it out with your numbers, then see which option gives the same result."},
+   {h:"Doubling",t:"×16 = 2 × 2 × 2 × 2 = 4 doublings.\n\nIf ×16 takes 12 years, one doubling takes 12 ÷ 4 = 3 years.\n×64 = 6 doublings = 18 years."},
+   {h:"Worst case ('to be sure')",t:"'How many must you take to be SURE of…?'\nImagine the unluckiest picks first, then add 1.\n\nWorked example: socks of 3 colours. To be sure of 2 the same colour: worst case you get 1 of each (3 socks); the 4th must match → 4."}],
+  try:[{q:"A drawer has 5 red, 4 blue and 3 black socks. Without looking, how many socks must you take out to be sure of getting 2 of the same colour?",o:["2","3","4","5","6"],a:"C",hint:"Worst case: one of each colour first.",ex:"Unluckiest case: red, blue, black (3 socks, all different). The next one must match one of them → 4."}]},
  {id:"b1",w:3,boss:1,n:"Boss: Communication Analysis",p:"cp1",s:0},
  {id:"b2",w:3,boss:1,n:"Boss: Critical Thinking",p:"cp1",s:1},
  {id:"b3",w:3,boss:1,n:"Boss: Data Interpretation",p:"cp1",s:2},
  {id:"b4",w:3,boss:1,n:"Boss: Data Analysis",p:"cp1",s:3},
  {id:"fb",w:3,boss:1,fin:1,n:"Final boss: full mock",p:"st2"}];
-const WORLDS={1:["World 1 · Warm-ups","3 questions each. Get 2 right to unlock the next level. You see the answer right after each question."],2:["World 2 · Level ups","5 questions each. Get 4 right to move on. Opens after World 1."],3:["World 3 · Bosses","Real exam conditions: 15 questions, 30 minutes, no answers until the end. Get 9 right to win. Bosses open after World 1; the final boss (all 4 sections, 36/60 to win) opens after 2 bosses."]};
-const BADGES=[["first","First steps","Clear level 1"],["ae","A–E master","3 stars on both A–E levels"],["c5","Combo ×5","5 right in a row"],["c10","Combo ×10","10 right in a row"],["perfect","Perfect","100% on any level"],["w1","World 1 done","Clear every warm-up"],["w2","World 2 done","Clear every level up"],["clock","Beat the clock","Win a 15-question section with 5+ minutes left"],["boss","Boss slayer","Beat any boss"],["allboss","Boss hunter","Beat all four section bosses"],["final","BAT ready","Beat the final boss"],["streak3","On fire","Practise 3 days in a row"],["fixer","Fixer","Fix 5 mistakes in one redo"]];
+const WORLDS={1:["World 1 · Foundations","Starts from zero. Each level: a short lesson, easy practice with hints, then a 3-question test. Get 2 right to unlock the next level."],2:["World 2 · Level ups","Harder lessons, then a 5-question test. Get 4 right to move on. Opens after World 1."],3:["World 3 · Bosses","Real exam conditions: 15 questions, 30 minutes, no answers until the end. Get 9 right to win. Bosses open after World 1; the final boss (all 4 sections, 36/60 to win) opens after 2 bosses."]};
+const BADGES=[["first","First steps","Clear your first level"],["ae","A–E master","3 stars on both A–E levels"],["c5","Combo ×5","5 right in a row"],["c10","Combo ×10","10 right in a row"],["perfect","Perfect","100% on any level"],["w1","World 1 done","Clear every warm-up"],["w2","World 2 done","Clear every level up"],["clock","Beat the clock","Win a 15-question section with 5+ minutes left"],["boss","Boss slayer","Beat any boss"],["allboss","Boss hunter","Beat all four section bosses"],["final","BAT ready","Beat the final boss"],["streak3","On fire","Practise 3 days in a row"],["fixer","Fixer","Fix 5 mistakes in one redo"]];
 let G=LS.get("game",null);
 if(!G) G={xp:S.attempts.reduce((a,x)=>a+(x.score||0)*10,0), lv:{}, badges:{}, days:[], best:0};
 function saveG(){ LS.set("game",G); saveDoc("game",G) }
@@ -587,6 +672,7 @@ function finishGame(o){
   let k=0, combo=0, best=0; o.order.forEach(ok=>{ if(ok){ k++; if(k>1) combo+=Math.min(2*(k-1),10); best=Math.max(best,k) } else k=0 });
   if(combo) parts.push([`Combo bonus (best streak ${best})`, combo]);
   if(o.speed) parts.push(["Speed bonus", o.speed]);
+  if(o.practice) parts.push(["Practice questions", o.practice]);
   G.best=Math.max(G.best||0,best); if(best>=5) badge("c5"); if(best>=10) badge("c10");
   let stars=0, pass=false;
   if(o.lv){
@@ -595,7 +681,7 @@ function finishGame(o){
     if(pass){ G.lv[o.lv]={stars:Math.max(stars,prev?prev.stars:0), best:Math.max(o.score,prev?prev.best:0)};
       const bonus=L.fin?500:L.boss?200:50; parts.push([first?"Level cleared":"Replay clear", first?bonus:Math.round(bonus/5)]);
       if(o.score===o.total){ parts.push(["Perfect!",50]); badge("perfect") }
-      if(o.lv==="l1") badge("first");
+      badge("first");
       if(G.lv.l1&&G.lv.l1.stars===3&&G.lv.l8&&G.lv.l8.stars===3) badge("ae");
       if(LV.filter(x=>x.w===1).every(x=>lvDone(x.id))) badge("w1");
       if(LV.filter(x=>x.w===2).every(x=>lvDone(x.id))) badge("w2");
@@ -646,15 +732,30 @@ function lvGo(id){
   const L=LV.find(x=>x.id===id); if(!L||!lvOpen(L)) return;
   if(L.fin){ startRun(L.p,0,[1,2,3],{lv:L.id, acc:{score:0,total:0,order:[]}}); return }
   if(L.boss){ startRun(L.p,L.s,[],{lv:L.id}); return }
-  S.lv={id, qs:L.qs.filter(q=>getQ(q)), i:0, ans:{}, stage:"intro", combo:0, speed:0, qt:0, start:0, xp:0};
+  S.lv={id, qs:L.qs.filter(q=>getQ(q)), i:0, ans:{}, stage:"intro", combo:0, speed:0, qt:0, start:0, xp:0, li:0, ti:0, tans:{}, hint:{}, pxp:0};
   S.view="lvl"; render(); save();
 }
 function lvlV(){
   const s=S.lv, L=LV.find(x=>x.id===s.id), n=s.qs.length;
-  if(s.stage==="intro") return `<div class="lvintro"><span class="tag">Level ${LV.indexOf(L)+1} · ${n} questions</span><h2 style="font-size:34px;margin-top:10px">${esc(L.n)}</h2>
-   <div class="card"><b>Method card</b><p style="margin-bottom:0">${esc(L.card)}</p></div>
-   <p class="mute">Get ${need(n)} of ${n} right to clear it. +10 XP a question, combo bonus for answers in a row, +5 speed bonus for answering inside 2 minutes.</p>
-   <div class="qnav"><button class="btn p" data-act="lvstart">Start level</button><button class="btn" data-go="levels">Back</button></div></div>`;
+  const nL=(L.learn||[]).length, nT=(L.try||[]).length;
+  if(s.stage==="intro") return `<div class="lvintro"><span class="tag">Level ${LV.indexOf(L)+1}</span><h2 style="font-size:34px;margin-top:10px">${esc(L.n)}</h2>
+   <div class="steps3"><div><b>1. Learn</b><span>${nL} short screens</span></div><div><b>2. Try</b><span>${nT} easy question${nT>1?"s":""} with hints</span></div><div><b>3. Test</b><span>${n} real BAT questions</span></div></div>
+   <p class="mute">Get ${need(n)} of ${n} test questions right to clear the level. Practice questions don't count against you.</p>
+   <div class="qnav"><button class="btn p" data-act="lvlearn">Start the lesson</button>${lvDone(L.id)?`<button class="btn" data-act="lvstart">Skip to the test</button>`:""}<button class="btn" data-go="levels">Back</button></div></div>`;
+  if(s.stage==="learn"){ const sc=L.learn[s.li];
+   return `<div class="lvintro"><div class="lvbar"><button class="btn s" data-act="lvquit">Quit</button><div class="prog"><i style="width:${(s.li+1)/nL*100}%"></i></div><span class="mute" style="font-size:14px">Lesson ${s.li+1} of ${nL}</span></div>
+   <span class="tag" style="margin-top:16px">Learn · ${esc(L.n)}</span><h2 style="font-size:28px;margin-top:10px">${esc(sc.h)}</h2>
+   <div class="lesson">${esc(sc.t)}</div>
+   <div class="qnav"><button class="btn" data-act="lvlback" ${s.li?"":"disabled"}>Back</button><button class="btn p" data-act="lvlnext">${s.li<nL-1?"Next":"Try it yourself"}</button></div></div>`; }
+  if(s.stage==="try"){ const t=L.try[s.ti], mine=s.tans[s.ti], o=opts(t), ok=mine===t.a;
+   return `<div class="lvintro"><div class="lvbar"><button class="btn s" data-act="lvquit">Quit</button><div class="prog"><i style="width:${(s.ti+(mine?1:0))/nT*100}%"></i></div><span class="mute" style="font-size:14px">Practice ${s.ti+1} of ${nT}</span></div>
+   <span class="tag c" style="margin-top:16px">Try it · doesn't count</span>
+   ${t.ic?`<p class="mute" style="font-size:14px">"Is the information enough?" Use the 3-step routine.</p>`:""}
+   <div class="qtext" style="margin-top:12px">${esc(t.q)}</div>
+   <div class="opts">${o.map((x,i)=>{ const l=L_[i]; const cls= mine? (l===t.a?"right":l===mine?"wrong":"") : ""; return `<button class="opt ${cls}" ${mine?"disabled":`data-act="trypick" data-l="${l}"`}><span class="l">${l}</span><span>${esc(x)}</span></button>` }).join("")}</div>
+   ${!mine? (s.hint[s.ti]? `<div class="fb" style="background:var(--pane)"><b>Hint:</b> ${esc(t.hint)}</div>` : `<div class="qnav"><button class="btn" data-act="tryhint">Show a hint</button></div>`) : ""}
+   ${mine?`<div class="fb ${ok?"ok":"no"}"><b>${ok?(s.hint[s.ti]?"Correct!":"Correct! +5 XP"):`Not quite. The answer is ${t.a}.`}</b><div style="margin-top:6px">${esc(t.ex)}</div></div>
+   <div class="qnav"><button class="btn p" data-act="trynext">${s.ti<nT-1?"Next practice question":"Start the test"}</button><button class="btn" data-act="lvrelearn">Read the lesson again</button></div>`:""}</div>`; }
   if(s.stage==="done") return lvDoneV();
   const id=s.qs[s.i], x=getQ(id), mine=s.ans[id], o=opts(x.q), ok=mine===x.q.a;
   const stim = x.g.stim || x.g.stim2 ? `<div class="stim">${stimHTML(x.g.stim)}${x.g.stim2?stimHTML(x.g.stim2):""}</div>` : "";
@@ -680,7 +781,7 @@ function lvPick(l){
 function lvNext(){
   const s=S.lv; if(s.i<s.qs.length-1){ s.i++; s.qt=Date.now(); save(); render(); return }
   const order=s.qs.map(id=>s.ans[id]===getQ(id).q.a), score=order.filter(Boolean).length;
-  s.g=finishGame({lv:s.id, score, total:s.qs.length, order, speed:s.speed});
+  s.g=finishGame({lv:s.id, score, total:s.qs.length, order, speed:s.speed, practice:s.pxp||0});
   const rec={t:Date.now(), pid:"lv:"+s.id, key:s.id, type:"LV", score, total:s.qs.length, secs:Math.round((Date.now()-s.start)/1000), wrong:s.qs.filter(id=>s.ans[id]!==getQ(id).q.a), ans:s.ans};
   S.attempts.push(rec); LS.set("attempts",S.attempts); saveDoc("att_"+rec.t, rec);
   s.stage="done"; save(); render();
@@ -703,6 +804,13 @@ document.addEventListener("click", e=>{
   else if(act==="mock") startRun(b.dataset.p, 0, [1,2,3]);
   else if(act==="nextsec"){ const r=S.res; startRun(r.pid, r.queue[0], r.queue.slice(1), r.lv?{lv:r.lv, acc:r.acc}:null) }
   else if(act==="lvgo") lvGo(b.dataset.id);
+  else if(act==="lvlearn"){ const Lx=LV.find(z=>z.id===S.lv.id); S.lv.stage=(Lx.learn||[]).length?"learn":"q"; S.lv.li=0; if(S.lv.stage==="q"){ S.lv.start=Date.now(); S.lv.qt=Date.now() } save(); render() }
+  else if(act==="lvlnext"){ const Lx=LV.find(z=>z.id===S.lv.id); if(S.lv.li<Lx.learn.length-1) S.lv.li++; else { S.lv.stage=(Lx.try||[]).length?"try":"q"; S.lv.ti=0; if(S.lv.stage==="q"){ S.lv.start=Date.now(); S.lv.qt=Date.now() } } save(); render() }
+  else if(act==="lvlback"){ if(S.lv.li>0) S.lv.li--; save(); render() }
+  else if(act==="lvrelearn"){ S.lv.stage="learn"; S.lv.li=0; save(); render() }
+  else if(act==="tryhint"){ S.lv.hint[S.lv.ti]=1; save(); render() }
+  else if(act==="trypick"){ const Lx=LV.find(z=>z.id===S.lv.id), t=Lx.try[S.lv.ti]; if(!S.lv.tans[S.lv.ti]){ S.lv.tans[S.lv.ti]=b.dataset.l; if(b.dataset.l===t.a&&!S.lv.hint[S.lv.ti]) S.lv.pxp=(S.lv.pxp||0)+5 } save(); $("app").innerHTML=lvlV(); const fb=document.querySelector(".fb"); if(fb) fb.scrollIntoView({block:"nearest",behavior:"smooth"}) }
+  else if(act==="trynext"){ const Lx=LV.find(z=>z.id===S.lv.id); if(S.lv.ti<Lx.try.length-1){ S.lv.ti++; } else { S.lv.stage="q"; S.lv.i=0; S.lv.start=Date.now(); S.lv.qt=Date.now() } save(); render() }
   else if(act==="lvstart"){ S.lv.stage="q"; S.lv.start=Date.now(); S.lv.qt=Date.now(); save(); render() }
   else if(act==="lvpick") lvPick(b.dataset.l);
   else if(act==="lvnext") lvNext();
